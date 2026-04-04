@@ -1,0 +1,391 @@
+{
+  "metadata": {
+    "total_locations": 40,
+    "cities": [
+      "Dubai",
+      "Abu Dhabi",
+      "Sharjah",
+      "Ajman"
+    ],
+    "created": "2026-01-15",
+    "source": "Google Maps coordinates"
+  },
+  "dubai": [
+    {
+      "location_id": 1,
+      "name": "Burj Khalifa",
+      "type": "landmark",
+      "latitude": 25.1972,
+      "longitude": 55.2744,
+      "challenge_types": [
+        "public_transport",
+        "walk"
+      ],
+      "difficulty": "medium",
+      "nearby_metro": "Burj Khalifa/Dubai Mall"
+    },
+    {
+      "location_id": 2,
+      "name": "Dubai Marina Walk",
+      "type": "waterfront",
+      "latitude": 25.0805,
+      "longitude": 55.1396,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy",
+      "nearby_metro": "DMCC"
+    },
+    {
+      "location_id": 3,
+      "name": "Jumeirah Beach",
+      "type": "beach",
+      "latitude": 25.2048,
+      "longitude": 55.2708,
+      "challenge_types": [
+        "walk",
+        "cleanup",
+        "bike"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 4,
+      "name": "Dubai Creek Park",
+      "type": "park",
+      "latitude": 25.2482,
+      "longitude": 55.326,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 5,
+      "name": "The Dubai Mall",
+      "type": "shopping",
+      "latitude": 25.1975,
+      "longitude": 55.2796,
+      "challenge_types": [
+        "public_transport",
+        "eco_shopping"
+      ],
+      "difficulty": "easy",
+      "nearby_metro": "Burj Khalifa/Dubai Mall"
+    },
+    {
+      "location_id": 6,
+      "name": "Al Barsha Pond Park",
+      "type": "park",
+      "latitude": 25.1186,
+      "longitude": 55.2003,
+      "challenge_types": [
+        "walk",
+        "bike"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 7,
+      "name": "Zabeel Park",
+      "type": "park",
+      "latitude": 25.2333,
+      "longitude": 55.3,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 8,
+      "name": "Kite Beach",
+      "type": "beach",
+      "latitude": 25.2152,
+      "longitude": 55.2495,
+      "challenge_types": [
+        "walk",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 9,
+      "name": "Dubai Miracle Garden",
+      "type": "park",
+      "latitude": 25.0607,
+      "longitude": 55.2429,
+      "challenge_types": [
+        "walk",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 10,
+      "name": "JBR Beach",
+      "type": "beach",
+      "latitude": 25.0779,
+      "longitude": 55.1354,
+      "challenge_types": [
+        "walk",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "abu_dhabi": [
+    {
+      "location_id": 11,
+      "name": "Sheikh Zayed Grand Mosque",
+      "type": "landmark",
+      "latitude": 24.4129,
+      "longitude": 54.4747,
+      "challenge_types": [
+        "public_transport",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 12,
+      "name": "Corniche Beach",
+      "type": "beach",
+      "latitude": 24.4764,
+      "longitude": 54.3705,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 13,
+      "name": "Yas Island",
+      "type": "entertainment",
+      "latitude": 24.4875,
+      "longitude": 54.6086,
+      "challenge_types": [
+        "public_transport"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "location_id": 14,
+      "name": "Al Ain Oasis",
+      "type": "nature",
+      "latitude": 24.2167,
+      "longitude": 55.7667,
+      "challenge_types": [
+        "walk",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 15,
+      "name": "Mangrove National Park",
+      "type": "nature",
+      "latitude": 24.5333,
+      "longitude": 54.4667,
+      "challenge_types": [
+        "eco_tour",
+        "cleanup"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "location_id": 16,
+      "name": "Emirates Palace",
+      "type": "landmark",
+      "latitude": 24.4616,
+      "longitude": 54.3172,
+      "challenge_types": [
+        "public_transport",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 17,
+      "name": "Louvre Abu Dhabi",
+      "type": "museum",
+      "latitude": 24.5338,
+      "longitude": 54.3984,
+      "challenge_types": [
+        "public_transport",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 18,
+      "name": "Al Hudayriat Island",
+      "type": "beach",
+      "latitude": 24.5537,
+      "longitude": 54.3821,
+      "challenge_types": [
+        "bike",
+        "walk"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "sharjah": [
+    {
+      "location_id": 19,
+      "name": "Al Majaz Waterfront",
+      "type": "waterfront",
+      "latitude": 25.3122,
+      "longitude": 55.3726,
+      "challenge_types": [
+        "walk",
+        "bike"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 20,
+      "name": "Al Noor Mosque",
+      "type": "landmark",
+      "latitude": 25.3186,
+      "longitude": 55.3769,
+      "challenge_types": [
+        "walk",
+        "visit"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 21,
+      "name": "Sharjah Corniche",
+      "type": "waterfront",
+      "latitude": 25.3406,
+      "longitude": 55.3947,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 22,
+      "name": "Al Montazah Parks",
+      "type": "park",
+      "latitude": 25.3344,
+      "longitude": 55.3867,
+      "challenge_types": [
+        "walk",
+        "family_activity"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 23,
+      "name": "Sharjah Aquarium",
+      "type": "attraction",
+      "latitude": 25.3122,
+      "longitude": 55.3726,
+      "challenge_types": [
+        "public_transport",
+        "visit"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "location_id": 24,
+      "name": "Al Qasba",
+      "type": "entertainment",
+      "latitude": 25.3186,
+      "longitude": 55.3907,
+      "challenge_types": [
+        "walk",
+        "visit"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 25,
+      "name": "Khalid Lagoon",
+      "type": "waterfront",
+      "latitude": 25.3314,
+      "longitude": 55.3772,
+      "challenge_types": [
+        "walk",
+        "bike"
+      ],
+      "difficulty": "easy"
+    }
+  ],
+  "ajman": [
+    {
+      "location_id": 26,
+      "name": "Ajman Corniche",
+      "type": "waterfront",
+      "latitude": 25.4052,
+      "longitude": 55.4344,
+      "challenge_types": [
+        "walk",
+        "bike",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 27,
+      "name": "Ajman Beach",
+      "type": "beach",
+      "latitude": 25.4213,
+      "longitude": 55.4393,
+      "challenge_types": [
+        "walk",
+        "cleanup"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 28,
+      "name": "City Centre Ajman",
+      "type": "shopping",
+      "latitude": 25.4112,
+      "longitude": 55.4656,
+      "challenge_types": [
+        "public_transport",
+        "eco_shopping"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 29,
+      "name": "Ajman Museum",
+      "type": "museum",
+      "latitude": 25.4052,
+      "longitude": 55.4389,
+      "challenge_types": [
+        "walk",
+        "visit"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "location_id": 30,
+      "name": "Al Zorah Natural Reserve",
+      "type": "nature",
+      "latitude": 25.4358,
+      "longitude": 55.5076,
+      "challenge_types": [
+        "eco_tour",
+        "walk",
+        "cleanup"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

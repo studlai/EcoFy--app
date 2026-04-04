@@ -139,20 +139,25 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-# Mobile
-   mobile-app/android/app/build/
-   mobile-app/ios/Pods/
-   mobile-app/.expo/
+# Expo
+.expo/
+mobile-app/android/app/build/
+mobile-app/ios/Pods/
 # Python
-   ml-engine/__pycache__/
-   ml-engine/*.pyc
-   ml-engine/venv/   
+ml-engine/__pycache__/
+ml-engine/src/__pycache__/
+ml-engine/*.pyc
+ml-engine/venv/
+# ML trained models (binary, can be retrained)
+ml-engine/models/*.pkl
+# ML training data (large, can be regenerated)
+ml-engine/data/*.csv
 # Datasets (large files)
-   datasets/*.csv
-   datasets/*.json
+datasets/*.csv
+datasets/*.json
 # IDE
-   .vscode/
-   .idea/
+.vscode/
+.idea/
 # OS
-   .DS_Store
-   Thumbs.db
+.DS_Store
+Thumbs.db

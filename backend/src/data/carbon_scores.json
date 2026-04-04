@@ -1,0 +1,143 @@
+{
+  "transport": {
+    "bus": {
+      "carbon_per_km": 0.089,
+      "saved_vs_car": 0.171,
+      "description": "Public bus"
+    },
+    "metro": {
+      "carbon_per_km": 0.041,
+      "saved_vs_car": 0.219,
+      "description": "Dubai Metro"
+    },
+    "tram": {
+      "carbon_per_km": 0.035,
+      "saved_vs_car": 0.225,
+      "description": "Dubai Tram"
+    },
+    "bicycle": {
+      "carbon_per_km": 0.0,
+      "saved_vs_car": 0.26,
+      "description": "Bicycle (zero emissions)"
+    },
+    "walk": {
+      "carbon_per_km": 0.0,
+      "saved_vs_car": 0.26,
+      "description": "Walking (zero emissions)"
+    },
+    "carpool": {
+      "carbon_per_km": 0.065,
+      "saved_vs_car": 0.195,
+      "description": "Carpool (3+ people)"
+    },
+    "electric_car": {
+      "carbon_per_km": 0.053,
+      "saved_vs_car": 0.207,
+      "description": "Electric vehicle"
+    },
+    "car": {
+      "carbon_per_km": 0.26,
+      "saved_vs_car": 0.0,
+      "description": "Private car (baseline)"
+    }
+  },
+  "food": {
+    "beef": {
+      "carbon_per_kg": 27.0,
+      "category": "red_meat",
+      "description": "Beef meat"
+    },
+    "lamb": {
+      "carbon_per_kg": 24.0,
+      "category": "red_meat",
+      "description": "Lamb meat"
+    },
+    "chicken": {
+      "carbon_per_kg": 6.9,
+      "category": "poultry",
+      "description": "Chicken meat"
+    },
+    "fish": {
+      "carbon_per_kg": 6.1,
+      "category": "seafood",
+      "description": "Fish (farmed)"
+    },
+    "cheese": {
+      "carbon_per_kg": 13.5,
+      "category": "dairy",
+      "description": "Cheese"
+    },
+    "milk": {
+      "carbon_per_kg": 3.15,
+      "category": "dairy",
+      "description": "Cow milk"
+    },
+    "eggs": {
+      "carbon_per_kg": 4.67,
+      "category": "protein",
+      "description": "Eggs"
+    },
+    "rice": {
+      "carbon_per_kg": 4.45,
+      "category": "grains",
+      "description": "Rice"
+    },
+    "wheat": {
+      "carbon_per_kg": 1.57,
+      "category": "grains",
+      "description": "Wheat bread"
+    },
+    "vegetables": {
+      "carbon_per_kg": 0.43,
+      "category": "vegetables",
+      "description": "Mixed vegetables"
+    },
+    "fruits": {
+      "carbon_per_kg": 1.05,
+      "category": "fruits",
+      "description": "Mixed fruits"
+    },
+    "plant_milk": {
+      "carbon_per_kg": 0.95,
+      "category": "dairy_alternative",
+      "description": "Almond/Soy milk"
+    },
+    "tofu": {
+      "carbon_per_kg": 3.01,
+      "category": "protein",
+      "description": "Tofu (plant protein)"
+    }
+  },
+  "energy": {
+    "solar_panel": {
+      "carbon_saved_per_kwh": 0.82,
+      "description": "Solar energy vs grid"
+    },
+    "led_bulb": {
+      "carbon_saved_per_hour": 0.018,
+      "description": "LED vs incandescent"
+    },
+    "ac_efficient": {
+      "carbon_saved_per_hour": 0.35,
+      "description": "Efficient AC vs old AC"
+    },
+    "unplug_devices": {
+      "carbon_saved_per_day": 0.25,
+      "description": "Unplugging idle devices"
+    }
+  },
+  "waste": {
+    "recycle_plastic": {
+      "carbon_saved_per_kg": 1.5,
+      "description": "Recycling plastic"
+    },
+    "recycle_paper": {
+      "carbon_saved_per_kg": 0.9,
+      "description": "Recycling paper"
+    },
+    "compost": {
+      "carbon_saved_per_kg": 0.5,
+      "description": "Composting food waste"
+    }
+  }
+}

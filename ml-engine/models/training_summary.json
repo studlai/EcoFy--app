@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-01-28 18:12:42",
+  "models_trained": 3,
+  "models": {
+    "carbon_source_classifier": {
+      "type": "RandomForestClassifier",
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.998,
+      "target_achieved": true,
+      "target_classes": [
+        "energy",
+        "food",
+        "transport"
+      ],
+      "n_features": 11,
+      "file": "carbon_source_classifier.pkl"
+    },
+    "gradient_boosting_classifier": {
+      "type": "GradientBoostingClassifier",
+      "test_accuracy": 0.9973333333333333,
+      "file": "gradient_boosting_classifier.pkl"
+    },
+    "trend_predictor": {
+      "type": "LinearRegression",
+      "purpose": "Predict next 7 days carbon trend",
+      "file": "trend_predictor.pkl"
+    }
+  },
+  "dataset": {
+    "train_samples": 12000,
+    "test_samples": 3000,
+    "features": 11
+  }
+}

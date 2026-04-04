@@ -1,0 +1,43 @@
+{
+  "all_features": [
+    "city_encoded",
+    "lifestyle_type_encoded",
+    "daily_transport_mode_encoded",
+    "daily_meals_type_encoded",
+    "daily_distance_km",
+    "energy_usage_kwh",
+    "shopping_frequency",
+    "transport_carbon",
+    "food_carbon",
+    "energy_carbon",
+    "is_weekend"
+  ],
+  "categorical_features": [
+    "city",
+    "lifestyle_type",
+    "daily_transport_mode",
+    "daily_meals_type"
+  ],
+  "numerical_features": [
+    "daily_distance_km",
+    "energy_usage_kwh",
+    "shopping_frequency",
+    "transport_carbon",
+    "food_carbon",
+    "energy_carbon"
+  ],
+  "boolean_features": [
+    "is_weekend"
+  ],
+  "encoded_features": [
+    "city_encoded",
+    "lifestyle_type_encoded",
+    "daily_transport_mode_encoded",
+    "daily_meals_type_encoded"
+  ],
+  "target_classes": [
+    "energy",
+    "food",
+    "transport"
+  ]
+}

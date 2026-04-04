@@ -1,0 +1,28 @@
+{
+  "total_records": 15000,
+  "unique_users": 500,
+  "date_range": {
+    "start": "2025-12-29",
+    "end": "2026-01-27"
+  },
+  "avg_daily_carbon": 38.977736,
+  "top_carbon_sources": {
+    "energy": 11035,
+    "food": 3677,
+    "transport": 288
+  },
+  "transport_modes": {
+    "car": 4827,
+    "bus": 3335,
+    "metro": 3295,
+    "taxi": 1386,
+    "walk": 1099,
+    "bike": 1058
+  },
+  "cities": {
+    "Sharjah": 4200,
+    "Dubai": 3870,
+    "Abu Dhabi": 3570,
+    "Ajman": 3360
+  }
+}

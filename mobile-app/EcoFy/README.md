@@ -1,50 +1,86 @@
-# Welcome to your Expo app 👋
+## Installation
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+- Node.js 18+
+- npm or yarn
+- Backend server running on `http://localhost:5001`
+- PostgreSQL database running
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Steps
 
 ```bash
-npm run reset-project
+# 1. Install dependencies
+npm install
+
+# 2. Start the Expo dev server
+npx expo start -c
+
+# 3. Open in browser (press w) or scan QR code with Expo Go app
+# Browser: http://localhost:19006
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+If the backend URL is different, update it in `src/services/api.js`.
 
-## Learn more
+## User Guide
 
-To learn more about developing your project with Expo, look at the following resources:
+### Onboarding (First Launch)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Welcome Screen: Tap "Get Started"
+2. City Selection: Pick your UAE city (Abu Dhabi, Dubai, Sharjah, etc.)
+3. Dietary Preference: Select your diet type (meat-eater, vegetarian, vegan, etc.)
+4. User Type: Choose your profile (student, professional, family, etc.)
+5. Location Permission: Allow GPS for challenge verification
+6. Sign Up / Login: Create an account or log in with existing credentials
 
-## Join the community
+### Dashboard
 
-Join our community of developers creating universal apps.
+The main screen after login. Shows:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Carbon Arc Gauge: Today's carbon score visualised as a segmented arc
+- Daily Carbon Summary: Total emitted vs saved (kg CO2)
+- Quick Log: Tap the "+" button to log a habit quickly using natural language (e.g. "took the bus 5km", "had a vegan lunch")
+- AI Recommendations: Personalised tips based on your habit patterns
+
+### Logging Habits
+
+Two ways to log:
+
+1. Quick Log (NLP): Tap "+" on the dashboard, type a sentence describing your activity. The app parses it and calculates carbon impact automatically.
+2. Custom Habit: Navigate to Custom Habit screen for manual entry with specific category, activity, distance/quantity.
+
+Each logged habit earns tokens based on carbon saved. Green habits earn bonus tokens (capped at 10 to prevent gaming).
+
+### Eco Challenges
+
+- Browse available challenges from the Challenges tab
+- Join challenges that match your goals
+- Some challenges require GPS verification (you must be at the challenge location)
+- Completing challenges earns extra tokens
+
+### Carbon Charts
+
+- Weekly Chart: View your carbon emissions over the past 7 days
+- Carbon Future: See predicted carbon trend for the next 7 days based on ML analysis
+
+### Marketplace
+
+Redeem earned tokens for rewards in the marketplace (eco-friendly products, discounts, etc.).
+
+### Explore / Community
+
+Browse what other users are doing, see community stats and achievements.
+
+### Profile
+
+View your stats, edit preferences, and manage your account.
+
+## Test Account
+
+- Email: newuser789@ecofy.com
+- Password: user123
+
+## Troubleshooting
+
+- Can't connect to backend? Check `src/services/api.js` and update `API_BASE_URL`
+- Blank screen? Run `npx expo start -c` to clear cache
+- Module not found? Run `npm install`
+- Location not working in browser? GPS features require a physical device or emulator

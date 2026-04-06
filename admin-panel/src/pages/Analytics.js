@@ -1,3 +1,6 @@
+// Analytics.js - detailed analytics page with real-time stats and charts
+// shows user growth trends, carbon impact over time, and recent user activity
+
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -50,6 +53,7 @@ const Analytics = () => {
     fetchData();
   }, []);
 
+  // load all analytics data in parallel, each request handled independently
   const fetchData = async () => {
     try {
       setLoading(true);

@@ -1,3 +1,8 @@
+// DietaryPreferenceScreen.js
+// second onboarding step, user picks their diet type (vegan, vegetarian, omnivore, etc)
+// each option shows its relative carbon impact so users understand the difference
+// syncs the preference to the backend for personalized recommendations
+
 import React, { useState } from "react";
 import {
   View,
@@ -12,6 +17,7 @@ import storage from "../utils/storage";
 import { authAPI } from "../services/api";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
+// diet options with their carbon impact labels
 const DIETARY_PREFERENCES = [
   {
     id: 1,

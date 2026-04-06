@@ -1,10 +1,15 @@
+// adminFraudController.js
+// admin interface for the fraud detection system
+// admins can view alerts, filter by status/severity, see details, and resolve them
+// resolving an alert can also trigger user actions (warn, suspend, ban)
+// false positive resolution automatically restores the users account
+
 const pool = require("../../config/database");
 const { logAdminActivity } = require("../middleware/adminAuth");
 
 class AdminFraudController {
-  /**
-   * Get all fraud alerts with filters
-   */
+  // returns fraud alerts with optional status and severity filters
+  // joins with users table to show who triggered the alert
   static async getFraudAlerts(req, res) {
     try {
       const { status, severity, limit = 50, offset = 0 } = req.query;
@@ -204,9 +209,8 @@ class AdminFraudController {
     }
   }
 
-  /**
-   * Resolve fraud alert
-   */
+  // resolve an alert: set resolution status and optionally take action on the user
+  // supports warn (flag), suspend (temporary), ban (permanent), or no action
   static async resolveFraudAlert(req, res) {
     try {
       const { alertId } = req.params;

@@ -1,3 +1,6 @@
+// StatCard.js: reusable card component for displaying stats on dashboard
+// shows a title, value, optional trend indicator, and an icon
+
 import React from "react";
 import { Card, CardContent, Typography, Box } from "@mui/material";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";

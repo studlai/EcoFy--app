@@ -1,8 +1,16 @@
+// ai.js
+// routes that connect to the Flask ML service for AI features
+// three main endpoints:
+//   /recommendations/:userId  - get personalized eco tips based on habit history
+//   /carbon-trend/:userId     - predict next 7 days carbon footprint
+//   /predict-carbon-source    - classify which category contributes most to emissions
+// all predictions are saved to the database so we can show them later without re calling ML
+
 const express = require("express");
 const router = express.Router();
 const { mlServiceClient, logMLRequest } = require("../config/mlService");
 
-// fetch habits and transform for ML service
+// fetch recent habits and transform them into the format the ML models expect
 async function getUserHabits(pool, userId, days = 14) {
   try {
     const result = await pool.query(
@@ -74,7 +82,7 @@ async function getUserHabits(pool, userId, days = 14) {
   }
 }
 
-// get daily carbon totals for trend prediction
+// get the last N days of total carbon emissions, used as input for the trend model
 async function getRecentCarbonScores(pool, userId, days = 7) {
   try {
     const result = await pool.query(
@@ -96,7 +104,7 @@ async function getRecentCarbonScores(pool, userId, days = 7) {
   }
 }
 
-// get recommendations from ml service
+// sends the users last 14 days of habits to Flask and gets back personalized recommendations
 router.get("/recommendations/:userId", async (req, res) => {
   const { userId } = req.params;
   const pool = req.app.get("pool");
@@ -192,7 +200,8 @@ router.get("/recommendations/:userId", async (req, res) => {
   }
 });
 
-// predict carbon trend for next 7 days
+// uses the last 7 days of carbon data to predict the next 7 days
+// needs at least 3 days of data or it returns an error
 router.get("/carbon-trend/:userId", async (req, res) => {
   const { userId } = req.params;
   const pool = req.app.get("pool");
@@ -294,7 +303,7 @@ router.get("/carbon-trend/:userId", async (req, res) => {
   }
 });
 
-// predict which category is the top carbon source
+// classifies which habit category (transport/food/energy) is the users biggest emission source
 router.post("/predict-carbon-source", async (req, res) => {
   const pool = req.app.get("pool");
   const startTime = Date.now();

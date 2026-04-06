@@ -1,3 +1,9 @@
+// AIRecommendationCard.js
+// displays ml powered carbon reduction recommendations on the dashboard
+// fetches recommendations from the backend which calls the flask ml service
+// shows a progress bar for each suggestion with category color coding
+// user can dismiss individual cards
+
 import React, { useState, useEffect } from "react";
 import {
   View,
@@ -11,6 +17,7 @@ import {
 import api from "../services/api";
 import { scale as rs } from "../utils/responsive";
 
+// color scheme per habit category
 const CATEGORY_COLORS = {
   transport: "#1565C0",
   Transport: "#1565C0",

@@ -1,9 +1,14 @@
+// adminFraudRoutes.js
+// routes for the fraud alerts page in the admin panel
+// admins can view alerts, check details, manually trigger fraud checks, and resolve alerts
+// all routes need admin login and the can_review_fraud permission
+
 const express = require("express");
 const router = express.Router();
 const AdminFraudController = require("../controllers/adminFraudController");
 const { verifyAdmin, requirePermission } = require("../middleware/adminAuth");
 
-// All fraud routes require admin authentication and review_fraud permission
+// every route here needs admin auth + fraud review permission
 router.use(verifyAdmin);
 router.use(requirePermission("can_review_fraud"));
 

@@ -1,3 +1,8 @@
+// authController.js
+// handles user registration, login, profile viewing and updating
+// registration checks for duplicate devices as a fraud prevention measure
+// login also checks account status (banned/suspended) before allowing access
+
 const pool = require("../config/database");
 const bcrypt = require("bcrypt");
 const { generateAccessToken, generateRefreshToken } = require("../utils/jwt");
@@ -35,7 +40,8 @@ class AuthController {
         });
       }
 
-      // fraud check: duplicate device
+      // check if another account already exists on this device
+      // still allows registration but creates a fraud alert for admins to review
       if (device_id) {
         const isDuplicate = await FraudDetector.checkDuplicateDevice(device_id);
 
@@ -88,6 +94,7 @@ class AuthController {
     }
   }
 
+  // login flow: validate credentials, check account status, update last login, return tokens
   static async login(req, res) {
     try {
       const { email, password, device_id } = req.body;

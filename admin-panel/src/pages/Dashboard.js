@@ -1,3 +1,7 @@
+// Dashboard.js: main landing page after login
+// displays key metrics (users, carbon saved, challenges) and charts
+// data is fetched from multiple analytics endpoints in parallel
+
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -34,6 +38,7 @@ import {
   getUserGrowthChart,
 } from "../services/api";
 
+// colors for the pie chart slices (city distribution)
 const COLORS = ["#22c55e", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6"];
 
 const Dashboard = () => {
@@ -48,6 +53,8 @@ const Dashboard = () => {
     fetchData();
   }, []);
 
+  // fetch all dashboard data at once using Promise.allSettled
+  // so if one API fails the others still load
   const fetchData = async () => {
     try {
       setLoading(true);

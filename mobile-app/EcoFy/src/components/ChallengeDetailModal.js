@@ -1,3 +1,9 @@
+// ChallengeDetailModal.js
+// full screen modal for viewing and completing a challenge
+// has multiple phases: detail view, gps tracking, arrival check, photo proof, submission
+// tracks distance walked using location subscription and haversine formula
+// verifies the user actually went to the challenge location before allowing completion
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -20,6 +26,7 @@ import api from "../services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
+// difficulty level styling
 const DIFF_CONFIG = {
   easy: { color: "#2E7D32", bg: "#E8F5E9", label: "Easy" },
   medium: { color: "#E65100", bg: "#FFF3E0", label: "Medium" },

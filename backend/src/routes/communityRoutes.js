@@ -1,3 +1,6 @@
+// communityRoutes.js
+// social features: feed, posting achievements, reactions, city leaderboard, trending
+
 const express = require("express");
 const router = express.Router();
 const { protect } = require("../middleware/auth");
@@ -9,7 +12,6 @@ const {
   getTrending,
 } = require("../controllers/communityController");
 
-// All routes require auth
 router.use(protect);
 
 router.get("/feed", getFeed);

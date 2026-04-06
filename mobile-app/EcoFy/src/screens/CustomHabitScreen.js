@@ -1,4 +1,8 @@
-// custom habit logging screen with smart log (NLP parsing)
+// CustomHabitScreen.js
+// full habit logging screen with manual category selection and smart log (nlp text input)
+// users can either pick a category and activity manually or type a sentence like "walked 3km"
+// the smart log sends text to the flask ml parse habit endpoint which extracts the activity
+// supports different category sets for individual, homeowner and business user types
 
 import React, { useState, useRef, useEffect } from "react";
 import {

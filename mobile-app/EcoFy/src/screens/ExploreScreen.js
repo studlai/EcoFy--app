@@ -1,3 +1,9 @@
+// ExploreScreen.js
+// community feed with social features: posts, reactions, comments
+// shows habit logs, challenge completions and milestones from all users
+// also has a city comparison section that ranks uae cities by carbon savings
+// users can create posts, react with emojis, and comment on others posts
+
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   View,
@@ -20,7 +26,7 @@ import storage from "../utils/storage";
 import api from "../services/api";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
-// helpers
+// time ago helper for post timestamps
 const timeAgo = (date) => {
   const seconds = Math.floor((new Date() - new Date(date)) / 1000);
   if (seconds < 60) return "just now";

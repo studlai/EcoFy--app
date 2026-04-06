@@ -1,3 +1,8 @@
+// AlreadyLoggedToast.js
+// animated toast notification that slides down from the top when user tries to log
+// the same activity twice in one day (backend returns 409)
+// auto dismisses after about 3 seconds
+
 import React, { useRef, useEffect } from "react";
 import { View, Text, StyleSheet, Animated } from "react-native";
 import { scale as rs } from "../utils/responsive";

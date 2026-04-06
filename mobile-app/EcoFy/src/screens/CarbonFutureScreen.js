@@ -1,3 +1,9 @@
+// CarbonFutureScreen.js
+// 12 month carbon forecast screen powered by the ml predict year endpoint
+// shows animated bar chart with monthly predictions and confidence level based on days logged
+// calls the flask ml service directly with the users id to get the forecast
+// needs at least 7 days of logged habits to work, shows a message if not enough data
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -12,7 +18,7 @@ import storage from "../utils/storage";
 import { scale as rs, SCREEN_WIDTH } from "../utils/responsive";
 import { ML_BASE_URL as ML_URL } from "../config/api";
 
-// Colour zones for CO2 levels
+// color coding for the forecast bars based on monthly co2 kg
 const getBarColor = (kg) => {
   if (kg < 250) return "#22C55E";
   if (kg < 350) return "#F59E0B";

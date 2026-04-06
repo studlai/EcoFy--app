@@ -1,10 +1,14 @@
+// adminRoutes.js
+// legacy admin routes with simpler endpoints (no role based permissions)
+// the newer admin system under /admin/ folders has proper auth and permissions
+// this file is kept for backward compatibility
+
 const express = require("express");
 const router = express.Router();
 const pool = require("../config/database");
 const bcrypt = require("bcrypt");
 const { generateAccessToken } = require("../utils/jwt");
 
-// Admin Login
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;

@@ -1,7 +1,13 @@
+// carbonCalculator.js
+// calculates carbon footprint for each habit type (transport, food, energy, waste)
+// uses lookup data from carbon_scores.json for emission factors
+// also handles token rewards and daily carbon zone classification
+//
 // AI-assisted (Claude): helped refine the carbon savings formulas and UAE baseline values
 // Prompt: "I have carbon_per_km and carbon_per_kg values in a JSON lookup. How should I
 //          calculate savings vs UAE average for food (2.5 kg CO2 per 300g meal) and
 //          cap the token rewards to prevent gaming?"
+
 const carbonScores = require("../data/carbon_scores.json");
 
 class CarbonCalculator {
@@ -33,7 +39,7 @@ class CarbonCalculator {
       unit: "kg CO2",
     };
 
-    // TRANSPORT CALCULATION
+    // each type has its own formula based on different input units
     if (type === "transport") {
       if (!distance_km) {
         return { success: false, message: "Distance required for transport" };

@@ -1,3 +1,8 @@
+// LoginScreen.js
+// email + password login form
+// saves the jwt token to async storage on success and redirects to main tabs
+// handles banned/suspended accounts by redirecting to the blocked screen
+
 import React, { useState } from "react";
 import {
   View,

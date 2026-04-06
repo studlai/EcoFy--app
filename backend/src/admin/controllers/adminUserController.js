@@ -1,10 +1,13 @@
+// adminUserController.js
+// user management from the admin panel
+// admins can list users with pagination, search, view details, ban/suspend/unban
+// all moderation actions are logged via logAdminActivity for accountability
+
 const pool = require("../../config/database");
 const { logAdminActivity } = require("../middleware/adminAuth");
 
 class AdminUserController {
-  /**
-   * Get all users with pagination
-   */
+  // paginated user list, ordered by newest first
   static async getAllUsers(req, res) {
     try {
       const page = parseInt(req.query.page) || 1;
@@ -126,9 +129,8 @@ class AdminUserController {
     }
   }
 
-  /**
-   * Ban user (permanent)
-   */
+  // permanently ban a user, they wont be able to log in anymore
+  // requires a reason so there's a record of why the ban happened
   static async banUser(req, res) {
     try {
       const { userId } = req.params;
@@ -182,9 +184,8 @@ class AdminUserController {
     }
   }
 
-  /**
-   * Suspend user (temporary, with duration)
-   */
+  // temporary suspension with a set duration (defaults to 7 days)
+  // the auth middleware auto lifts the suspension when the date passes
   static async suspendUser(req, res) {
     try {
       const { userId } = req.params;

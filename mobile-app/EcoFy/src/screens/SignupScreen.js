@@ -1,3 +1,8 @@
+// SignupScreen.js
+// registration form with name, email, password and confirm password
+// validates inputs client side before hitting the api
+// on success saves the token and sends the user through onboarding (city, diet, location)
+
 import React, { useState } from "react";
 import {
   View,

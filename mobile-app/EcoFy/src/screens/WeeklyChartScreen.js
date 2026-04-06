@@ -1,3 +1,9 @@
+// WeeklyChartScreen.js
+// detailed weekly carbon chart view with line and bar charts
+// shows last 7 days of carbon data with summary stats (total, avg, best/worst day)
+// uses react native chart kit for the visualizations
+// navigated to from the dashboard when user taps the weekly summary
+
 import React from "react";
 import {
   View,

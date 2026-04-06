@@ -1,3 +1,8 @@
+// storage.js
+// wrapper around AsyncStorage for persisting auth tokens and user data
+// everything goes through here so we have consistent error handling
+// used for: auth token, user profile cache, onboarding state, selected city, etc
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const storage = {

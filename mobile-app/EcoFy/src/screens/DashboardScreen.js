@@ -1,3 +1,9 @@
+// DashboardScreen.js
+// main home screen of the app, shows todays carbon score with an animated arc gauge
+// quick log buttons for logging habits, weekly bar chart, and ai recommendation tips
+// pulls data from 3 endpoints in parallel (profile, daily summary, weekly summary)
+// also handles the quick log modal, tip sheet after logging, and duplicate activity toast
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -29,7 +35,7 @@ import {
 } from "../data/activityTips";
 import { ALL_CATEGORIES, ALL_QUICK_ACTIONS } from "../data/quickActions";
 
-// thresholds based on UAE avg daily carbon per person (~25kg max)
+// carbon zone thresholds based on UAE avg daily carbon per person (~25kg max)
 const getZoneColor = (s) =>
   s <= 10 ? "#2E7D32" : s <= 20 ? "#F9A825" : "#D32F2F";
 const getZoneName = (s) =>
@@ -41,7 +47,8 @@ const getZoneText = (s) =>
       ? "Good. Room for improvement"
       : "High carbon today";
 
-// Score card appearance
+// maps the score to a color scheme and label for the main score card
+// goes from green (0kg) to red (30kg+) with different messages at each level
 const getScoreAppearance = (s) => {
   if (s === 0)
     return {
@@ -279,6 +286,8 @@ const DashboardScreen = ({ navigation }) => {
     );
   };
 
+  // logs a habit to the backend then fetches ml recommendations from flask
+  // also grabs gps location for fraud verification and shows a tip sheet after
   const logHabit = async (
     activity,
     categoryKey,
@@ -291,6 +300,7 @@ const DashboardScreen = ({ navigation }) => {
       const CATEGORIES = ALL_CATEGORIES[userType] ?? ALL_CATEGORIES.individual;
       const catDef = CATEGORIES.find((c) => c.key === categoryKey);
       const backendType = catDef?.backendType ?? categoryKey;
+      // try to grab gps for fraud verification, not critical if it fails
       let gpsData = null;
       try {
         const loc = await Location.getCurrentPositionAsync({
@@ -332,6 +342,8 @@ const DashboardScreen = ({ navigation }) => {
       await new Promise((r) => setTimeout(r, 400));
       await loadDashboardData();
 
+      // after logging, call the ml service for a personalized recommendation
+      // we send the last 20 habits so it has context for the suggestion
       let mlRec = null;
       try {
         const historyRes = await api.get("/habits/history?limit=20");

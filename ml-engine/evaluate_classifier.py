@@ -1,3 +1,8 @@
+# evaluate_classifier.py
+# retrains and evaluates the random forest carbon source classifier
+# prints accuracy, classification report and confusion matrix
+# also re-saves the model to fix sklearn version mismatches between machines
+
 import os
 import joblib
 import pandas as pd
@@ -42,7 +47,7 @@ y_pred = model.predict(X_test)
 # Overall accuracy
 accuracy = accuracy_score(y_test, y_pred)
 
-# Naive baseline
+# naive baseline: always predict the most common class, our model should beat this
 most_common_label, most_common_count = Counter(y_test).most_common(1)[0]
 naive_accuracy = most_common_count / len(y_test)
 

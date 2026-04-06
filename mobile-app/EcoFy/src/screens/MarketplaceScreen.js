@@ -1,3 +1,9 @@
+// MarketplaceScreen.js
+// token redemption marketplace where users spend eco tokens on partner discounts
+// shows available partners as cards with token cost, and redeemed vouchers with coupon codes
+// has category filter (food, transport, shopping, etc) and a confirmation modal
+// voucher codes can be copied to clipboard
+
 import React, { useEffect, useState, useCallback } from "react";
 import {
   View,

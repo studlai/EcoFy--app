@@ -1,3 +1,8 @@
+// quickActions.js
+// defines the habit categories and quick action buttons for the dashboard
+// different user types (individual, homeowner, business) get different category sets
+// each quick action has a default value, unit, and maps to a backend activity name
+
 export const ALL_CATEGORIES = {
   individual: [
     {

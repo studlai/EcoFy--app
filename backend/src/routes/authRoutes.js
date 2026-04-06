@@ -1,9 +1,11 @@
+// authRoutes.js
+// register and login are public, profile endpoints require a valid JWT
+
 const express = require("express");
 const router = express.Router();
 const AuthController = require("../controllers/authController");
 const { protect } = require("../middleware/auth");
 
-// Public routes
 router.post("/register", AuthController.register);
 router.post("/login", AuthController.login);
 

@@ -1,3 +1,8 @@
+# fraud_detection_model.py
+# detects suspicious user activity using isolation forest (unsupervised anomaly detection)
+# extracts 8 features from user behavior like logging speed, gps jumps, duplicate photos
+# trained on synthetic data with 5% contamination rate (expected fraud proportion)
+#
 # AI-assisted (Claude): helped set up the Isolation Forest pipeline and feature extraction logic
 # Prompt: "I want to detect fraudulent user activity (rapid logging, impossible travel, duplicate photos).
 #          What features should I extract and how do I configure Isolation Forest contamination for ~5% fraud rate?"
@@ -10,11 +15,14 @@ import os
 from datetime import datetime, timedelta
 
 class FraudDetectionModel:
-    """fraud detection using isolation forest"""
-    
+    """fraud detection using isolation forest
+    isolation forest works by randomly partitioning data, anomalies get isolated
+    in fewer splits because they look different from normal users"""
+
     def __init__(self):
         self.model = None
         self.scaler = StandardScaler()
+        # these are the 8 features we extract from each users activity
         self.feature_names = [
             'habits_per_hour',
             'challenges_per_day',
@@ -27,7 +35,8 @@ class FraudDetectionModel:
         ]
     
     def extract_features(self, user_activity):
-        """extract features from user activity for fraud detection"""
+        """turns raw user activity data into the 8 numeric features the model expects
+        each feature has a threshold that makes it suspicious (comments below)"""
         features = []
         
         # habits per hour (suspicious if > 5)
@@ -88,8 +97,9 @@ class FraudDetectionModel:
         return distances
     
     def _haversine_distance(self, lat1, lon1, lat2, lon2):
-        """haversine distance in km"""
-        R = 6371  # Earth radius in km
+        """calculates distance between two gps coordinates using the haversine formula
+        we use this to detect impossible travel (eg dubai to london in 5 minutes)"""
+        R = 6371  # earth radius in km
         
         lat1, lon1, lat2, lon2 = map(np.radians, [lat1, lon1, lat2, lon2])
         dlat = lat2 - lat1
@@ -120,7 +130,8 @@ class FraudDetectionModel:
         return np.mean(time_diffs) if time_diffs else 60
     
     def train(self, user_activities_list):
-        """train isolation forest on user activity data"""
+        """trains the isolation forest on a mix of normal + fraudulent user data
+        contamination=0.05 means we expect about 5% of users to be suspicious"""
         # Extract features for all users
         features_list = []
         for activity in user_activities_list:
@@ -146,7 +157,8 @@ class FraudDetectionModel:
         print(f"  Fraud detection model trained on {len(X)} user activities")
     
     def predict(self, user_activity):
-        """predict if user activity is fraudulent"""
+        """runs the model on one users activity and returns fraud verdict
+        isolation forest returns -1 for anomaly, 1 for normal"""
         if self.model is None:
             raise ValueError("Model not trained yet!")
         
@@ -182,7 +194,8 @@ class FraudDetectionModel:
         return result
     
     def _identify_fraud_reasons(self, features, user_activity):
-        """figure out why it flagged as fraud"""
+        """checks each feature against hardcoded thresholds to give human readable reasons
+        the model says its fraud but this tells us why"""
         reasons = []
         
         # Check each feature against thresholds
@@ -236,14 +249,15 @@ class FraudDetectionModel:
         print(f"  Model loaded from {filepath}")
 
 
-# training data generation
+# synthetic training data generation
+# 100 normal users with realistic behavior + 5 fraudulent users with extreme values
 def generate_training_data():
-    """generate synthetic training data"""
+    """creates fake user activity data for training the isolation forest"""
     np.random.seed(42)
     
     user_activities = []
     
-    # Generate 100 normal users
+    # normal users: reasonable habits, decent gps accuracy, low duplicate photos
     for i in range(100):
         activity = {
             'user_id': i,
@@ -269,7 +283,7 @@ def generate_training_data():
         }
         user_activities.append(activity)
     
-    # Generate 5 fraudulent users
+    # fraudulent users: rapid logging, wild gps jumps, lots of duplicate photos
     for i in range(100, 105):
         activity = {
             'user_id': i,

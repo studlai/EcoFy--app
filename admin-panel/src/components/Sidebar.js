@@ -1,3 +1,6 @@
+// Sidebar.js: persistent navigation drawer on the left side
+// highlights the current page and handles admin logout
+
 import React from "react";
 import {
   Drawer,
@@ -22,6 +25,7 @@ import { adminLogout } from "../services/api";
 
 const drawerWidth = 240;
 
+// each item maps to a page route in App.js
 const menuItems = [
   { text: "Dashboard", icon: <DashboardIcon />, path: "/" },
   { text: "Users", icon: <PeopleIcon />, path: "/users" },

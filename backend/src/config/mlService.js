@@ -1,9 +1,10 @@
-// ML Service Configuration
-// Handles connection to Flask ML API
+// mlService.js
+// axios client for talking to the Flask ML server (port 5000)
+// includes request/response logging and a health check function
+// also has a helper to save ML request logs to the database for debugging
 
 const axios = require("axios");
 
-// ML Service Configuration
 const ML_SERVICE_CONFIG = {
   baseURL: process.env.ML_SERVICE_URL || "http://localhost:5000",
   timeout: 30000, // 30 seconds (ML predictions can take time)
@@ -12,10 +13,9 @@ const ML_SERVICE_CONFIG = {
   },
 };
 
-// Create axios instance for ML service
 const mlServiceClient = axios.create(ML_SERVICE_CONFIG);
 
-// Add request interceptor (for logging)
+// log outgoing requests so we can see what we're sending to Flask
 mlServiceClient.interceptors.request.use(
   (config) => {
     console.log(`[ML Service] ${config.method.toUpperCase()} ${config.url}`);
@@ -27,7 +27,7 @@ mlServiceClient.interceptors.request.use(
   },
 );
 
-// Add response interceptor (for error handling)
+// handle different error cases: ML returned error vs ML is completely down
 mlServiceClient.interceptors.response.use(
   (response) => {
     console.log(
@@ -52,7 +52,7 @@ mlServiceClient.interceptors.response.use(
   },
 );
 
-// Health check function
+// ping the Flask server to check if its running and models are loaded
 async function checkMLServiceHealth() {
   try {
     const startTime = Date.now();
@@ -75,7 +75,7 @@ async function checkMLServiceHealth() {
   }
 }
 
-// Helper function to log ML requests to database
+// saves every ML request to the ml_service_logs table so we can track usage and errors
 async function logMLRequest(
   pool,
   userId,

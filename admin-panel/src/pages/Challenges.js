@@ -1,3 +1,7 @@
+// Challenges.js: eco challenge management (CRUD)
+// admins can create new challenges, edit existing ones, or delete them
+// challenges are location-based and support different types (transport, food, energy, etc.)
+
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -34,6 +38,7 @@ import {
   deleteChallenge,
 } from "../services/api";
 
+// default values when creating a new challenge
 const defaultChallenge = {
   title: "",
   description: "",
@@ -79,6 +84,7 @@ const Challenges = () => {
     }
   };
 
+  // opens dialog in create mode (null) or edit mode (with existing challenge data)
   const handleOpenDialog = (challenge = null) => {
     setSaveError("");
     if (challenge) {
@@ -129,9 +135,7 @@ const Challenges = () => {
       setDialogOpen(false);
       fetchChallenges();
     } catch (err) {
-      setSaveError(
-        err.response?.data?.message || "Failed to save challenge.",
-      );
+      setSaveError(err.response?.data?.message || "Failed to save challenge.");
       console.error("Error saving challenge:", err);
     }
   };
@@ -194,15 +198,33 @@ const Challenges = () => {
         <Table>
           <TableHead>
             <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-              <TableCell><strong>ID</strong></TableCell>
-              <TableCell><strong>Title</strong></TableCell>
-              <TableCell><strong>Type</strong></TableCell>
-              <TableCell><strong>Difficulty</strong></TableCell>
-              <TableCell><strong>Location</strong></TableCell>
-              <TableCell><strong>Rewards</strong></TableCell>
-              <TableCell><strong>Participants</strong></TableCell>
-              <TableCell><strong>Status</strong></TableCell>
-              <TableCell align="center"><strong>Actions</strong></TableCell>
+              <TableCell>
+                <strong>ID</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Title</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Type</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Difficulty</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Location</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Rewards</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Participants</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Status</strong>
+              </TableCell>
+              <TableCell align="center">
+                <strong>Actions</strong>
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -235,9 +257,12 @@ const Challenges = () => {
                       size="small"
                     />
                   </TableCell>
-                  <TableCell>{challenge.location_name || challenge.city || "N/A"}</TableCell>
                   <TableCell>
-                    {challenge.tokens_reward} tokens, {challenge.points_reward} pts
+                    {challenge.location_name || challenge.city || "N/A"}
+                  </TableCell>
+                  <TableCell>
+                    {challenge.tokens_reward} tokens, {challenge.points_reward}{" "}
+                    pts
                   </TableCell>
                   <TableCell>{challenge.participant_count || 0}</TableCell>
                   <TableCell>
@@ -272,7 +297,12 @@ const Challenges = () => {
       </TableContainer>
 
       {/* Create/Edit Dialog */}
-      <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="md" fullWidth>
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        maxWidth="md"
+        fullWidth
+      >
         <DialogTitle>
           {editMode ? "Edit Challenge" : "Create New Challenge"}
         </DialogTitle>

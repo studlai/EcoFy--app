@@ -1,3 +1,7 @@
+// Users.js: user management page
+// admins can search, view details, suspend or ban users from here
+// supports pagination and shows account status with color-coded chips
+
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -211,14 +215,30 @@ const Users = () => {
         <Table>
           <TableHead>
             <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-              <TableCell><strong>ID</strong></TableCell>
-              <TableCell><strong>Name</strong></TableCell>
-              <TableCell><strong>Email</strong></TableCell>
-              <TableCell><strong>City</strong></TableCell>
-              <TableCell><strong>Eco Tokens</strong></TableCell>
-              <TableCell><strong>Carbon Saved</strong></TableCell>
-              <TableCell><strong>Status</strong></TableCell>
-              <TableCell align="center"><strong>Actions</strong></TableCell>
+              <TableCell>
+                <strong>ID</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Name</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Email</strong>
+              </TableCell>
+              <TableCell>
+                <strong>City</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Eco Tokens</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Carbon Saved</strong>
+              </TableCell>
+              <TableCell>
+                <strong>Status</strong>
+              </TableCell>
+              <TableCell align="center">
+                <strong>Actions</strong>
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -243,10 +263,13 @@ const Users = () => {
                     <Chip
                       label={user.account_status || "active"}
                       color={
-                        user.account_status === "banned" ? "error"
-                        : user.account_status === "suspended" ? "warning"
-                        : user.account_status === "flagged" ? "info"
-                        : "success"
+                        user.account_status === "banned"
+                          ? "error"
+                          : user.account_status === "suspended"
+                            ? "warning"
+                            : user.account_status === "flagged"
+                              ? "info"
+                              : "success"
                       }
                       size="small"
                     />
@@ -260,7 +283,8 @@ const Users = () => {
                     >
                       <VisibilityIcon />
                     </IconButton>
-                    {user.account_status === "active" || user.account_status === "flagged" ? (
+                    {user.account_status === "active" ||
+                    user.account_status === "flagged" ? (
                       <>
                         <IconButton
                           size="small"
@@ -309,29 +333,65 @@ const Users = () => {
         />
       </TableContainer>
 
-      <Dialog open={detailsOpen} onClose={() => setDetailsOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog
+        open={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
         <DialogTitle>User Details</DialogTitle>
         <DialogContent>
           {selectedUser && (
             <Box sx={{ mt: 1 }}>
-              <Typography sx={{ mb: 1 }}><strong>Name:</strong> {selectedUser.name || "N/A"}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Email:</strong> {selectedUser.email}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>City:</strong> {selectedUser.city || "N/A"}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Age:</strong> {selectedUser.age || "N/A"}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Diet:</strong> {selectedUser.dietary_preference || "N/A"}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Eco Tokens:</strong> {selectedUser.eco_tokens || 0}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Total Points:</strong> {selectedUser.total_points || 0}</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Carbon Saved:</strong> {selectedUser.carbon_saved_total || 0} kg</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Current Streak:</strong> {selectedUser.current_streak || 0} days</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Longest Streak:</strong> {selectedUser.longest_streak || 0} days</Typography>
-              <Typography sx={{ mb: 1 }}><strong>Status:</strong> {selectedUser.account_status || "active"}</Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Name:</strong> {selectedUser.name || "N/A"}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Email:</strong> {selectedUser.email}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>City:</strong> {selectedUser.city || "N/A"}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Age:</strong> {selectedUser.age || "N/A"}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Diet:</strong>{" "}
+                {selectedUser.dietary_preference || "N/A"}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Eco Tokens:</strong> {selectedUser.eco_tokens || 0}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Total Points:</strong> {selectedUser.total_points || 0}
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Carbon Saved:</strong>{" "}
+                {selectedUser.carbon_saved_total || 0} kg
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Current Streak:</strong>{" "}
+                {selectedUser.current_streak || 0} days
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Longest Streak:</strong>{" "}
+                {selectedUser.longest_streak || 0} days
+              </Typography>
+              <Typography sx={{ mb: 1 }}>
+                <strong>Status:</strong>{" "}
+                {selectedUser.account_status || "active"}
+              </Typography>
               <Typography sx={{ mb: 1 }}>
                 <strong>Joined:</strong>{" "}
-                {selectedUser.created_at ? new Date(selectedUser.created_at).toLocaleDateString() : "N/A"}
+                {selectedUser.created_at
+                  ? new Date(selectedUser.created_at).toLocaleDateString()
+                  : "N/A"}
               </Typography>
               <Typography sx={{ mb: 1 }}>
                 <strong>Last Login:</strong>{" "}
-                {selectedUser.last_login ? new Date(selectedUser.last_login).toLocaleDateString() : "Never"}
+                {selectedUser.last_login
+                  ? new Date(selectedUser.last_login).toLocaleDateString()
+                  : "Never"}
               </Typography>
             </Box>
           )}
@@ -341,11 +401,17 @@ const Users = () => {
         </DialogActions>
       </Dialog>
 
-      <Dialog open={banDialogOpen} onClose={() => setBanDialogOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog
+        open={banDialogOpen}
+        onClose={() => setBanDialogOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
         <DialogTitle>Ban User (Permanent)</DialogTitle>
         <DialogContent>
           <Typography sx={{ mb: 2, mt: 1 }}>
-            This will permanently ban the user. They will not be able to log in or use the app.
+            This will permanently ban the user. They will not be able to log in
+            or use the app.
           </Typography>
           <TextField
             fullWidth
@@ -369,7 +435,12 @@ const Users = () => {
         </DialogActions>
       </Dialog>
 
-      <Dialog open={suspendDialogOpen} onClose={() => setSuspendDialogOpen(false)} maxWidth="sm" fullWidth>
+      <Dialog
+        open={suspendDialogOpen}
+        onClose={() => setSuspendDialogOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
         <DialogTitle>Suspend User (Temporary)</DialogTitle>
         <DialogContent>
           <Typography sx={{ mb: 2, mt: 1 }}>

@@ -1,10 +1,14 @@
-// wallet routes: tokens, transactions, marketplace
+// walletRoutes.js
+// handles the token economy: checking balance, viewing transactions,
+// browsing the marketplace, and redeeming tokens for partner vouchers
+// redemption uses a database transaction to prevent race conditions on the balance
+
 const express = require("express");
 const router = express.Router();
 const pool = require("../config/database");
 const { verifyToken } = require("../middleware/auth");
 
-//   Coupon code generator
+// generates a unique coupon code like ECO-STAR-A3F2K9
 function generateCoupon(partnerName) {
   const prefix = partnerName
     .replace(/[^A-Z]/gi, "")
@@ -125,7 +129,7 @@ router.post("/redeem", verifyToken, async (req, res) => {
   try {
     await client.query("BEGIN");
 
-    // 1. Lock user row to prevent race conditions
+    // lock the user row so two simultaneous redeems dont spend the same tokens
     const userRes = await client.query(
       `SELECT eco_tokens FROM users WHERE user_id = $1 FOR UPDATE`,
       [userId],

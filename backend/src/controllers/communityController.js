@@ -1,6 +1,11 @@
+// communityController.js
+// handles the social/community features of the app
+// users can share eco achievements, react to posts, see city rankings, and trending habits
+// city comparison caches weekly stats so we dont recompute every time
+
 const pool = require("../config/database");
 
-// get community feed posts for a city (or global)
+// get community feed posts for a specific city or show the global feed
 const getFeed = async (req, res) => {
   try {
     const { city, limit = 20, offset = 0 } = req.query;
@@ -138,7 +143,8 @@ const UAE_CITIES = [
   "Ras Al Khaimah", "Fujairah", "Umm Al Quwain",
 ];
 
-// compare cities by carbon savings this week
+// compare all 7 UAE cities by their weekly carbon savings
+// always recomputes from the habits table to stay accurate, then caches in city_weekly_stats
 const getCityComparison = async (req, res) => {
   try {
     const weekStart = getWeekStart();

@@ -1,10 +1,13 @@
+// adminAnalyticsController.js
+// provides all the data for the admin dashboard and analytics page
+// aggregates users, carbon saved, habits, challenges from PostgreSQL
+// includes real time stats (last 5 min activity) and chart data (30 day trends)
+
 const pool = require("../../config/database");
 const { logAdminActivity } = require("../middleware/adminAuth");
 
 class AdminAnalyticsController {
-  /**
-   * Get global analytics overview
-   */
+  // main dashboard stats: total users, carbon saved, tokens, habits, etc.
   static async getGlobalAnalytics(req, res) {
     try {
       // Total users
@@ -97,9 +100,7 @@ class AdminAnalyticsController {
     }
   }
 
-  /**
-   * Get analytics by city
-   */
+  // breaks down stats by city for the pie chart and comparison table
   static async getCityAnalytics(req, res) {
     try {
       const result = await pool.query(
@@ -213,9 +214,7 @@ class AdminAnalyticsController {
     }
   }
 
-  /**
-   * Get real-time analytics
-   */
+  // real time data: who's active right now, what happened today, last 10 habits
   static async getRealTimeAnalytics(req, res) {
     try {
       // Active users right now (last 5 minutes)

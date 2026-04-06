@@ -1,14 +1,9 @@
-"""
-generate_year_training_data.py
-Generates 1 year of daily carbon footprint data for 2 UAE users.
-- User 1: A car-commuting office worker (higher emissions)
-- User 2: A metro-using university student (lower emissions)
-
-Based on real UAE statistics:
-  - Transport: 34 km/day avg (RTA), 0.21 kg CO2/km (petrol car)
-  - Food: 2.1 kg CO2/day (Gulf dietary studies)
-  - Energy: 18 kWh/day (DEWA household avg), 0.43 kg CO2/kWh (UAE grid)
-"""
+# generate_year_training_data.py
+# generates 1 year of daily carbon data for 2 UAE user profiles
+# user 1 is an office worker who drives (higher emissions)
+# user 2 is a uni student who takes the metro (lower emissions)
+# includes seasonal patterns: energy spikes in summer due to AC, transport dips in jul/aug
+# all emission factors are based on real UAE stats from RTA and DEWA
 
 import numpy as np
 import pandas as pd
@@ -24,7 +19,8 @@ DAYS = 365  # 1 year
 TRANSPORT_CO2_PER_KM = 0.21   # kg CO2/km (avg petrol car)
 ENERGY_CO2_PER_KWH = 0.43     # kg CO2/kWh (UAE grid - DEWA)
 
-# UAE seasonal multipliers
+# seasonal multipliers for the UAE
+# energy peaks in summer (jun to sep) because of AC, transport dips slightly
 ENERGY_SEASONAL = {
     1: 1.0, 2: 1.0, 3: 1.05, 4: 1.15, 5: 1.25,
     6: 1.40, 7: 1.40, 8: 1.40, 9: 1.35,

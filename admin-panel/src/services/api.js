@@ -1,8 +1,12 @@
+// api.js: handles all the HTTP requests from admin panel to our backend
+// uses axios with interceptors for auth token management
+
 import axios from "axios";
+
+// backend runs on port 5001, this picks up the current hostname automatically
 const API_HOST = window.location.hostname || "localhost";
 const API_BASE_URL = `http://${API_HOST}:5001/api`;
 
-// Create axios instance with default config
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
@@ -10,7 +14,7 @@ const api = axios.create({
   },
 });
 
-// Add token to requests if it exists
+// attach JWT token to every request so the backend can verify the admin
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("adminToken");
   if (token) {
@@ -19,7 +23,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401 responses (token expired)
+//  401 back= token is expired so force logout and redirect to login
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -32,7 +36,7 @@ api.interceptors.response.use(
   },
 );
 
-// Admin Authentication
+// admin login: stores the token and admin info in localStorage on success
 export const adminLogin = async (username, password) => {
   const response = await api.post("/admin/auth/login", { username, password });
   if (response.data.data?.accessToken) {
@@ -52,7 +56,7 @@ export const getAdminProfile = async () => {
   return response.data;
 };
 
-// Analytics APIs
+// analytics endpoints: used by Dashboard and Analytics pages
 export const getGlobalAnalytics = async () => {
   const response = await api.get("/admin/analytics/global");
   return response.data;
@@ -83,7 +87,7 @@ export const getCarbonImpactChart = async () => {
   return response.data;
 };
 
-// User Management APIs
+// user management: fetching, searching, banning, suspending users
 export const getAllUsers = async (page = 1, limit = 20) => {
   const response = await api.get(`/admin/users?page=${page}&limit=${limit}`);
   return response.data;
@@ -119,7 +123,7 @@ export const unbanUser = async (userId) => {
   return response.data;
 };
 
-// Fraud Detection APIs
+// fraud detection: alerts come from the ML engine's fraud detection model
 export const getFraudAlerts = async (status = "", severity = "") => {
   const params = new URLSearchParams();
   if (status) params.append("status", status);
@@ -159,7 +163,7 @@ export const getFraudStatistics = async () => {
   return response.data;
 };
 
-// Challenge Management APIs
+// challenge CRUD: admins can create, edit and delete eco challenges
 export const getAllChallenges = async () => {
   const response = await api.get("/admin/challenges");
   return response.data;

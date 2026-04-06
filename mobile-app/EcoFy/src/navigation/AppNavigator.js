@@ -1,3 +1,9 @@
+// AppNavigator.js
+// main navigation setup for the whole app
+// has two layers: a stack navigator for auth/onboarding screens
+// and a bottom tab navigator for the 5 main tabs (home, map, challenges, explore, profile)
+// on startup it checks if user has a token and if onboarding is done to pick the right initial screen
+
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ActivityIndicator, StyleSheet } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
@@ -29,6 +35,7 @@ import { scale as rs } from "../utils/responsive";
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
+// custom tab bar icon with emoji + label, highlights when focused
 const TabIcon = ({ icon, label, focused }) => (
   <View style={{ alignItems: "center", paddingTop: rs(4) }}>
     <Text style={{ fontSize: rs(22), opacity: focused ? 1 : 0.45 }}>
@@ -48,6 +55,7 @@ const TabIcon = ({ icon, label, focused }) => (
   </View>
 );
 
+// the 5 main tabs that show after login: home, map, challenges, explore, profile
 function MainTabs() {
   return (
     <Tab.Navigator
@@ -133,6 +141,8 @@ export default function AppNavigator() {
     }
   }, [navRef.current]);
 
+  // decides where to send the user when the app opens
+  // no token = welcome screen, token but no onboarding = city selection, otherwise main tabs
   const checkInitialRoute = async () => {
     try {
       const token = await storage.getToken();

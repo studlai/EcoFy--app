@@ -1,3 +1,8 @@
+// CitySelectionScreen.js
+// first onboarding step after signup, user picks their uae city
+// saves the selection to both local storage and backend so it persists
+// city is used for community features like city vs city carbon comparisons
+
 import React, { useState } from "react";
 import {
   View,
@@ -13,6 +18,7 @@ import api from "../services/api";
 import { authAPI } from "../services/api";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
+// all 7 emirates with emoji icons
 const UAE_CITIES = [
   { id: 1, name: "Dubai", emoji: "🏙️", population: "3.4M" },
   { id: 2, name: "Abu Dhabi", emoji: "🕌", population: "1.5M" },

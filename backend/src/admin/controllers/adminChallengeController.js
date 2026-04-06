@@ -1,10 +1,13 @@
+// adminChallengeController.js
+// CRUD operations for eco challenges from the admin panel
+// challenges are location based (lat/lng + city) and can be filtered by type
+// participant count is calculated via a LEFT JOIN on user_challenges
+
 const pool = require("../../config/database");
 const { logAdminActivity } = require("../middleware/adminAuth");
 
 class AdminChallengeController {
-  /**
-   * Get all challenges
-   */
+  // list all challenges with their participant counts
   static async getAllChallenges(req, res) {
     try {
       const result = await pool.query(

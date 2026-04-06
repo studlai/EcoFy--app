@@ -1,4 +1,10 @@
-// AI-assisted (Claude Code): helped with the trigonometric positioning of dots along an arc
+// CarbonArc.js
+// animated arc gauge component used on the dashboard to show todays carbon score
+// renders 30 small dots arranged in a 240 degree arc using trig (cos/sin)
+// filled dots show progress, unfilled dots are gray
+// the color changes based on the score zone (green/yellow/red)
+//
+// AI-assisted (Claude): helped with the trigonometric positioning of dots along an arc
 // Prompt: "I want to render 30 small dots arranged in a 240-degree arc to show a progress gauge.
 //          How do I calculate x,y positions using cos/sin from a start angle?"
 import React from "react";
@@ -6,7 +12,7 @@ import { View } from "react-native";
 import { scale as rs } from "../utils/responsive";
 
 const ARC_SIZE = rs(180);
-const ARC_STROKE = rs(11);
+const ARC_STROKE = rs(11); // size of each dot
 
 export default function CarbonArc({ score, maxScore = 25, color }) {
   const pct = Math.min(Math.max(score / maxScore, 0), 1);

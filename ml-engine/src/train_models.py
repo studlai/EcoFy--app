@@ -1,3 +1,10 @@
+# train_models.py
+# trains the 3 main ml models for the app:
+#   1. random forest classifier: predicts top carbon source (transport/food/energy)
+#   2. gradient boosting classifier: same task but different algorithm for comparison
+#   3. linear regression: predicts next 7 days carbon trend from past 14 days
+# run this after prepare_training_data.py has created the train/test splits
+#
 # AI-assisted (Claude): helped structure the training pipeline and choose hyperparameters
 # Prompt: "I have user habit CSV data with categorical + numerical features. How should I set up
 #          a Random Forest classifier for predicting top carbon source, and what depth/estimators work well?"
@@ -35,7 +42,9 @@ target_classes = label_encoders['target'].classes_
 
 print(f"   Target classes: {target_classes}")
 
-# model 1: carbon source classifier (random forest)
+# model 1: random forest classifier
+# predicts which category (transport/food/energy) is the users biggest emission source
+# 100 trees with max depth 15 to avoid overfitting
 print("\ntraining carbon source classifier...")
 
 print("initializing random forest (100 trees, depth 15)...")
@@ -89,7 +98,9 @@ model_path = os.path.join('models', 'carbon_source_classifier.pkl')
 joblib.dump(rf_model, model_path)
 print(f"\n   ✓ Model saved to: {model_path}")
 
-# model 2: gradient boosting classifier (bonus)
+# model 2: gradient boosting classifier
+# same classification task but uses boosting instead of bagging
+# kept as a comparison, not used in production currently
 print("\ntraining gradient boosting classifier...")
 
 try:
@@ -121,7 +132,8 @@ except ImportError:
     print("   ℹ Gradient Boosting not available (optional)")
     gb_test_accuracy = None
 
-# model 3: carbon trend predictor (linear regression)
+# model 3: linear regression for 7 day carbon trend prediction
+# takes 14 days of data and fits a line to predict the next 7 days
 print("\ntraining trend predictor...")
 
 print("loading full dataset for trend analysis...")
@@ -133,11 +145,12 @@ print("preparing features...")
 # For each user, get their daily carbon trend
 user_trends = []
 
-for user_id in df_full['user_id'].unique()[:100]:  # Sample 100 users
+# for each user, use their first 14 days as features and days 15 to 21 as the target
+for user_id in df_full['user_id'].unique()[:100]:
     user_data = df_full[df_full['user_id'] == user_id].sort_values('date')
-    
-    if len(user_data) >= 14:  # Need at least 14 days
-        # Use first 14 days to predict next 7 days
+
+    if len(user_data) >= 14:
+        # sliding window: 14 days input, 7 days target
         daily_carbon = user_data['total_daily_carbon'].values[:21]
         
         if len(daily_carbon) == 21:
@@ -184,7 +197,7 @@ if user_trends:
     joblib.dump(lr_model, lr_model_path)
     print(f"\n   ✓ Model saved to: {lr_model_path}")
 
-# save training summary
+# save a json summary so we can check model performance without retraining
 print("\nsaving summary...")
 
 training_summary = {

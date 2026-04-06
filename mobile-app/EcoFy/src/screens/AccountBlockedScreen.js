@@ -1,3 +1,8 @@
+// AccountBlockedScreen.js
+// shown when the admin has banned or suspended a users account
+// displays the reason and suspension end date if applicable
+// only option is to log out, which clears all stored auth data
+
 import React from "react";
 import {
   View,
@@ -9,7 +14,6 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { scale as rs } from "../utils/responsive";
 
-// shown when admin bans or suspends a user from the admin panel
 export default function AccountBlockedScreen({ route, navigation }) {
   const {
     account_status = "suspended",

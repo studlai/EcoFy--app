@@ -1,3 +1,9 @@
+# generate_synthetic_data.py
+# creates fake but realistic user habit data for training the ml models
+# 500 users x 30 days = 15000 records with 3 lifestyle profiles
+# each user has a primary transport mode and diet based on their lifestyle type
+# carbon values are calculated from real emission factors
+
 import pandas as pd
 import numpy as np
 import json
@@ -23,7 +29,7 @@ def generate_synthetic_data(num_users=500, days_per_user=30):
     cities = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman']
     lifestyle_types = ['high_emitter', 'average', 'low_emitter']
     
-    # Carbon impact values (kg CO2 per activity)
+    # real world emission factors in kg CO2 per unit
     transport_carbon = {
         'car': 2.5,      # per 10km
         'bus': 0.8,
@@ -43,11 +49,12 @@ def generate_synthetic_data(num_users=500, days_per_user=30):
     user_id = 1
     
     for user in range(num_users):
-        # Assign user characteristics
+        # each user gets a city and lifestyle type
+        # 60% are average, 20% high emitter, 20% low emitter
         city = np.random.choice(cities)
-        lifestyle = np.random.choice(lifestyle_types, p=[0.2, 0.6, 0.2])  # Most users are average
-        
-        # Users have preferred transport modes based on lifestyle
+        lifestyle = np.random.choice(lifestyle_types, p=[0.2, 0.6, 0.2])
+
+        # transport and food preferences depend on lifestyle
         if lifestyle == 'high_emitter':
             primary_transport = np.random.choice(['car', 'taxi'], p=[0.7, 0.3])
         elif lifestyle == 'low_emitter':
@@ -114,7 +121,7 @@ def generate_synthetic_data(num_users=500, days_per_user=30):
             # Total daily carbon
             total_daily_carbon = transport_carbon_value + meal_carbon_value + energy_carbon_value
             
-            # Determine top carbon source
+            # this is what the classifier will learn to predict
             carbon_sources = {
                 'transport': transport_carbon_value,
                 'food': meal_carbon_value,

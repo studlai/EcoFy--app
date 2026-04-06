@@ -1,9 +1,15 @@
+# generate_synthetic_users.py
+# generates 500 fake users with 30 days of daily habits each
+# outputs json and csv files to the datasets/ folder for testing
+# each user has a dietary preference that affects their food choices
+# daily habits include morning/evening commute, 3 meals and energy usage
+
 import json
 import random
 from datetime import datetime, timedelta
 import csv
 
-# Carbon scores
+# carbon emission factors per unit for each habit category
 CARBON_SCORES = {
     "transport": {
         "walk": 0,
@@ -54,7 +60,8 @@ def generate_user_profile(user_id):
     }
 
 def generate_daily_habits(user_profile, day_date):
-    """Generate realistic habits for one day"""
+    """creates a full day of habits: 2 commutes, 3 meals, 1 energy log
+    food choices depend on the users dietary preference"""
     habits = []
     user_id = user_profile["user_id"]
     dietary_pref = user_profile["dietary_preference"]

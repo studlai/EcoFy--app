@@ -1,4 +1,9 @@
 # ecofy ml service - flask api
+# this is the main server for all machine learning features in the app
+# it loads trained models on startup and exposes endpoints for:
+#   recommendations, carbon source prediction, 7 day trend, 12 month forecast,
+#   fraud detection, and natural language habit parsing
+# runs on port 5000 and the node backend calls it from port 5001
 
 from flask import Flask, request, jsonify
 import pandas as pd
@@ -15,7 +20,7 @@ from src.fraud_detection_model import FraudDetectionModel
 app = Flask(__name__)
 app.config['JSON_SORT_KEYS'] = False
 
-# manual cors handling
+# manually adding cors headers since we dont use flask-cors
 @app.after_request
 def after_request(response):
     response.headers.add('Access-Control-Allow-Origin', '*')
@@ -23,17 +28,17 @@ def after_request(response):
     response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
     return response
 
-# load ml models at startup
+# load all ml models when the server starts up
+# if any model fails to load the server still starts but those endpoints wont work
 
 print("Starting EcoFy ML Service...")
 print("Loading ML models...")
 
 try:
-    # Get the directory where this script is located
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     MODELS_DIR = os.path.join(BASE_DIR, 'models')
-    
-    # Load models
+
+    # these are the core models trained by train_models.py
     carbon_source_classifier = joblib.load(os.path.join(MODELS_DIR, 'carbon_source_classifier.pkl'))
     trend_predictor = joblib.load(os.path.join(MODELS_DIR, 'trend_predictor.pkl'))
     label_encoders = joblib.load(os.path.join(MODELS_DIR, 'label_encoders.pkl'))
@@ -47,7 +52,7 @@ except Exception as e:
     print(f" Error loading models: {str(e)}")
     print(" Server will start but predictions will fail")
 
-# Load fraud detection model
+# isolation forest model for detecting suspicious user activity
 try:
     fraud_detector = FraudDetectionModel()
     fraud_detector.load_model(os.path.join(MODELS_DIR, 'fraud_detector.pkl'))
@@ -56,7 +61,7 @@ except Exception as e:
     print(f"  Fraud detector not loaded: {e}")
     fraud_detector = None
 
-# Load year predictor model (12-month forecast)
+# 12 ridge regression models (one per month) for yearly carbon forecast
 try:
     with open(os.path.join(MODELS_DIR, 'year_predictor.pkl'), 'rb') as f:
         year_predictor = pickle.load(f)
@@ -68,9 +73,9 @@ except Exception as e:
     print(f"  Year predictor not loaded: {e}")
 
 
-# database connection - fetch habits via node.js backend
-# psycopg2 doesnt support python 3.14 so we go through the backend api
-# falls back to demo data if backend is down
+# we fetch user habits through the node backend instead of connecting to postgres directly
+# psycopg2 doesnt support python 3.14 so this was the workaround
+# if the backend is down we return None and the endpoint handles it
 
 NODE_BACKEND_URL = "http://localhost:5001"  # Your Node.js backend (port 5001)
 
@@ -98,7 +103,8 @@ def get_user_habits_from_db(user_id, days=90):
         return None
 
 
-# year predictor helpers
+# helper functions for the 12 month year predictor
+# takes a window of daily habits and computes stats like mean, std, trend slope
 
 def extract_prediction_features(habits_df):
     """extract features for year predictor"""
@@ -111,6 +117,7 @@ def extract_prediction_features(habits_df):
         features[f"{col}_mean"] = float(window[col].mean())
         features[f"{col}_std"] = float(window[col].std()) if len(window) > 1 else 0.0
     
+    # linear fit to get the slope, tells us if carbon is going up or down
     x = np.arange(len(window))
     slope = np.polyfit(x, window["total_co2"].values, 1)[0] if len(window) > 1 else 0
     features["total_co2_trend"] = float(slope)
@@ -125,7 +132,8 @@ def extract_prediction_features(habits_df):
 
 
 def generate_sample_habits_for_demo(user_id):
-    """fallback demo data - generates 90 days of UAE habit data"""
+    """fallback demo data when the database has no habits for this user
+    generates 90 days of fake UAE lifestyle data with seasonal energy patterns"""
     np.random.seed(hash(str(user_id)) % 2**32)
     habits = []
     today = datetime.now()
@@ -134,6 +142,7 @@ def generate_sample_habits_for_demo(user_id):
         month = date.month
         dow = date.weekday()
         is_weekend = 1 if dow in [4, 5] else 0
+        # energy goes up in summer months because of AC usage in the UAE
         energy_mult = {
             1: 1.0, 2: 1.0, 3: 1.05, 4: 1.15, 5: 1.25,
             6: 1.40, 7: 1.40, 8: 1.40, 9: 1.35,
@@ -156,7 +165,10 @@ def generate_sample_habits_for_demo(user_id):
     return habits
 
 
-# habit text parser - keyword matching + regex for the smart log feature
+# habit text parser
+# this is the nlp part of the app, users type something like "walked 3km to uni"
+# and we figure out what activity it is and extract the distance/quantity
+# its keyword based, not a real nlp model, but works surprisingly well
 
 ACTIVITY_KEYWORDS = {
     # Transport
@@ -185,6 +197,7 @@ ACTIVITY_KEYWORDS = {
     "compost":         ["compost", "food waste", "organic waste", "decompost", "food scrap"],
 }
 
+# maps each activity to its category so we know what type of habit it is
 ACTIVITY_TYPE = {
     "bus": "transport", "walk": "transport", "bicycle": "transport",
     "metro": "transport", "carpool": "transport", "car": "transport",
@@ -195,6 +208,7 @@ ACTIVITY_TYPE = {
     "recycle_plastic": "waste", "recycle_paper": "waste", "compost": "waste",
 }
 
+# what parameter each activity expects (distance for transport, kg for food, etc)
 ACTIVITY_PARAM = {
     "bus": "distance_km", "walk": "distance_km", "bicycle": "distance_km",
     "metro": "distance_km", "carpool": "distance_km", "car": "distance_km",
@@ -206,6 +220,7 @@ ACTIVITY_PARAM = {
     "compost": "quantity_kg",
 }
 
+# fallback values when we cant extract a number from the text
 ACTIVITY_DEFAULTS = {
     "bus": 5.0, "walk": 2.0, "bicycle": 5.0, "metro": 8.0,
     "carpool": 10.0, "car": 10.0,
@@ -228,10 +243,11 @@ ACTIVITY_LABELS = {
 
 
 def parse_habit_text(text):
-    """parse habit text into structured data using keyword matching"""
+    """takes free text like "drove 15km to work" and returns structured habit data
+    scores each activity by how many keywords match then extracts the numeric value"""
     text_lower = text.lower()
 
-    # score each activity by keyword matches
+    # score each activity by how many of its keywords appear in the text
     best_activity = None
     best_score = 0
 
@@ -249,7 +265,8 @@ def parse_habit_text(text):
     value = None
     confidence = "medium"
 
-    # try grams first, convert to kg
+    # value extraction: try most specific units first then fall back to bare numbers
+    # grams first, convert to kg
     gram_match = re.search(r'(\d+\.?\d*)\s*(?:g|gram|grams)\b', text_lower)
     if gram_match:
         value = float(gram_match.group(1)) / 1000.0
@@ -292,7 +309,7 @@ def parse_habit_text(text):
             value = ACTIVITY_DEFAULTS[best_activity]
             confidence = "low"
 
-    # clamp to reasonable range
+    # clamp values so nobody logs 9999km or negative distances
     max_values = {"distance_km": 500.0, "quantity_kg": 10.0, "duration_hours": 24.0}
     value = min(max(value, 0.01), max_values.get(param, 100.0))
     value = round(value, 2)
@@ -316,9 +333,12 @@ def parse_habit_text(text):
 
 
 # recommendation engine
+# generates personalized carbon tips based on what the user just logged
+# first rec is always about the current activity, rest are general suggestions
 
 def _compute_habit_stats(user_habits):
-    """compute stats from the user habit history for personalization"""
+    """crunches the users habit history into counts and averages
+    that the recommendation functions use to fill in real numbers"""
 
     n = len(user_habits)
 
@@ -357,8 +377,9 @@ def _compute_habit_stats(user_habits):
 
 
 def _activity_recommendation(activity, category, s):
-    """return a personalized recommendation for the activity that was just logged.
-    uses the stats dict s (from _compute_habit_stats) to fill in real numbers."""
+    """returns a recommendation specific to whatever the user just logged
+    for example if they logged "car" it suggests switching to public transport
+    uses the stats dict to plug in the users actual numbers"""
 
     n = max(s['n'], 1)
 
@@ -602,7 +623,8 @@ def _activity_recommendation(activity, category, s):
 
 
 def _general_recommendations(s):
-    """threshold-based recommendations from habit history for additional suggestions"""
+    """extra suggestions based on overall patterns, not tied to what was just logged
+    checks things like: do they drive too much? eat too much meat? high energy use?"""
 
     recs = []
     n = max(s['n'], 1)
@@ -652,9 +674,8 @@ def _general_recommendations(s):
 
 
 def generate_recommendations(user_habits, current_activity=None, current_category=None):
-    """generate carbon reduction recommendations from user habits.
-    current_activity/current_category tell us what was just logged so the
-    first recommendation is always relevant to it."""
+    """main entry point for recommendations. combines activity specific + general tips
+    caps at 5 total and tries to spread across different categories"""
 
     s = _compute_habit_stats(user_habits)
     recommendations = []
@@ -679,6 +700,7 @@ def generate_recommendations(user_habits, current_activity=None, current_categor
     return recommendations
 
 # api endpoints
+# these are what the node backend calls when it needs ml predictions
 
 @app.route('/', methods=['GET'])
 def home():
@@ -755,7 +777,8 @@ def get_recommendations():
 
 @app.route('/api/ml/predict-carbon-source', methods=['POST'])
 def predict_carbon_source():
-    """predict top carbon emission source"""
+    """uses the random forest classifier to predict which category
+    (transport/food/energy) is the users biggest emission source"""
     
     try:
         if not MODELS_LOADED:
@@ -821,7 +844,8 @@ def predict_carbon_source():
 
 @app.route('/api/ml/predict-trend', methods=['POST'])
 def predict_trend():
-    """predict carbon footprint for next 7 days"""
+    """takes the last few days of carbon data and fits a linear regression
+    to predict the next 7 days. needs at least 3 days of history"""
     
     try:
         if not MODELS_LOADED:
@@ -881,7 +905,8 @@ def predict_trend():
 
 @app.route('/api/ml/predict-year', methods=['POST'])
 def predict_year():
-    """12-month carbon forecast based on user habits"""
+    """12 month carbon forecast using ridge regression models
+    fetches real habit data from the node backend, needs at least 7 days"""
     try:
         if not YEAR_PREDICTOR_LOADED:
             return jsonify({'success': False, 'error': 'Year predictor model not loaded'}), 503
@@ -971,7 +996,8 @@ def predict_year():
 
 @app.route('/api/ml/detect-fraud', methods=['POST'])
 def detect_fraud():
-    """detect fraud using isolation forest model"""
+    """runs the isolation forest model on user activity data
+    returns whether its suspicious plus specific reasons why"""
     try:
         if fraud_detector is None:
             return jsonify({
@@ -1009,7 +1035,8 @@ def detect_fraud():
 
 @app.route('/api/ml/parse-habit', methods=['POST'])
 def parse_habit():
-    """parse habit text into structured activity data"""
+    """the smart log feature, takes natural text and returns structured habit data
+    called from the mobile app when users type instead of selecting from the menu"""
     try:
         data = request.get_json()
         if not data or 'text' not in data:

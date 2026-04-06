@@ -1,3 +1,9 @@
+# prepare_training_data.py
+# takes the raw synthetic csv and gets it ready for sklearn
+# encodes categories (city, transport mode, meal type) into numbers
+# scales numerical features so they are all on the same range
+# splits 80/20 for train/test and saves everything to disk
+
 import pandas as pd
 import numpy as np
 import os
@@ -36,7 +42,8 @@ def prepare_data():
     df = pd.read_csv(data_path)
     print(f"   Loaded {len(df)} records")
     
-    # Define features
+    # these are the columns from the csv grouped by type
+    # categorical ones get label encoded, numerical ones get scaled
     categorical_features = [
         'city',
         'lifestyle_type',
@@ -99,11 +106,12 @@ def prepare_data():
     
     # 6. Split data
     print("\n6. Splitting data...")
+    # stratify=y makes sure each class has the same proportion in train and test
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, 
-        test_size=0.2, 
+        X, y,
+        test_size=0.2,
         random_state=42,
-        stratify=y  # Maintain class distribution
+        stratify=y
     )
     
     print(f"   Training set: {X_train.shape[0]} samples")

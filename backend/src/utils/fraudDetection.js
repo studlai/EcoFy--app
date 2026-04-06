@@ -1,12 +1,18 @@
+// fraudDetection.js
+// checks user activity for suspicious patterns that might indicate gaming the system
+// two detection methods:
+//   1. ML based: sends user data to Flask model for prediction
+//   2. Rule based: fallback when ML is down, uses 7 hardcoded rules
+// if something looks suspicious, it creates a fraud alert in the database
+// critical severity auto suspends the account, high severity flags it
+
 const pool = require("../config/database");
 const axios = require("axios");
 
 const ML_API_URL = process.env.ML_API_URL || "http://localhost:5000";
 
 class FraudDetector {
-  /**
-   * Check user activity for fraud. Uses ML if available, falls back to rules
-   */
+  // tries ML first, falls back to rules if Flask is not running
   static async checkUserActivity(userId, activityData) {
     try {
       // Try ML based detection first
@@ -61,9 +67,8 @@ class FraudDetector {
     }
   }
 
-  /**
-   * Rule-based fraud checks (no ML needed)
-   */
+  // rule based checks, each rule adds to the fraud score
+  // if the total score >= 0.3 the activity is flagged as suspicious
   static async runRuleBasedChecks(userId, activityData) {
     const reasons = [];
     let fraudScore = 0;
@@ -188,9 +193,7 @@ class FraudDetector {
     };
   }
 
-  /**
-   * Prepare user activity data for ML model
-   */
+  // gathers all the data the ML model needs: recent habits, GPS, verifications, device info
   static async prepareUserActivityData(userId, currentActivity) {
     const habitsResult = await pool.query(
       `SELECT habit_id, habit_type, habit_action, carbon_impact,
@@ -275,9 +278,8 @@ class FraudDetector {
     return userActivity;
   }
 
-  /**
-   * Create fraud alert
-   */
+  // saves a fraud alert to the database and determines severity
+  // also auto suspends (critical) or flags (high) the user account
   static async createFraudAlert(userId, fraudDetection, activityData) {
     try {
       let severity = "low";
@@ -307,7 +309,8 @@ class FraudDetector {
           ? reasons.join("; ")
           : "Suspicious activity pattern detected";
 
-      // Auto action for severe cases
+      // automatically take action on the account for severe fraud
+      // critical = suspend immediately, high = flag for admin review
       if (severity === "critical") {
         await pool.query(
           "UPDATE users SET account_status = $1 WHERE user_id = $2",
@@ -389,9 +392,8 @@ class FraudDetector {
     }
   }
 
-  /**
-   * Check for impossible travel
-   */
+  // checks if a user logged an activity 100+ km away from their last one in under an hour
+  // that would be physically impossible so its definitely suspicious
   static async checkImpossibleTravel(userId, newLat, newLng) {
     const lastActivity = await pool.query(
       `SELECT start_lat, start_lng, logged_at
@@ -425,7 +427,7 @@ class FraudDetector {
 
   /**
    * Haversine formula
-   * AI-assisted (Claude Code): Haversine distance calculation
+   * AI-assisted (Claude): Haversine distance calculation
    * Prompt: "How do I implement the Haversine formula in JS to get distance in km between two lat/lng points?"
    */
   static calculateDistance(lat1, lon1, lat2, lon2) {

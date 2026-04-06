@@ -1,3 +1,8 @@
+// UserTypeScreen.js
+// onboarding step where user picks their role: individual, homeowner, or business
+// this changes which habit categories and quick actions show up on the dashboard
+// stored locally so the app adapts the ui to their context
+
 import React, { useState } from "react";
 import {
   View,
@@ -13,6 +18,7 @@ import storage from "../utils/storage";
 import api from "../services/api";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
+// the 3 user roles with descriptions of what they track
 const USER_TYPES = [
   {
     id: "individual",

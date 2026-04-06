@@ -1,3 +1,7 @@
+/* App.css */
+/* default styles from create react app */
+/* mostly unused since we use MUI for styling, but kept as a fallback */
+
 .App {
   text-align: center;
 }

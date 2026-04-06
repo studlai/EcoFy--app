@@ -1,3 +1,8 @@
+// adminAuthController.js
+// handles admin panel authentication: login, profile, creating new admins
+// admin tokens use the same JWT system as regular users but with isAdmin=true
+// super admins can create other admins and assign granular permissions
+
 const pool = require("../../config/database");
 const bcrypt = require("bcrypt");
 const {
@@ -7,9 +12,7 @@ const {
 const { logAdminActivity } = require("../middleware/adminAuth");
 
 class AdminAuthController {
-  /**
-   * Admin Login
-   */
+  // authenticates admin by username or email, returns JWT tokens and permission info
   static async login(req, res) {
     try {
       const { username, password } = req.body;

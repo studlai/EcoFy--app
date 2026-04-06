@@ -1,9 +1,14 @@
+// adminAnalyticsRoutes.js
+// routes for the analytics page in the admin panel
+// provides global stats, city breakdowns, challenge analytics, real time data, and chart data
+// all routes require admin login and the can_view_analytics permission
+
 const express = require("express");
 const router = express.Router();
 const AdminAnalyticsController = require("../controllers/adminAnalyticsController");
 const { verifyAdmin, requirePermission } = require("../middleware/adminAuth");
 
-// All analytics routes require admin authentication and view_analytics permission
+// every route in this file needs admin auth + analytics permission
 router.use(verifyAdmin);
 router.use(requirePermission("can_view_analytics"));
 

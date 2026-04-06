@@ -1,3 +1,6 @@
+// App.js: root component for the EcoFy admin panel
+// handles routing, theme setup, and protecting routes behind authentication
+
 import React from "react";
 import {
   BrowserRouter as Router,
@@ -15,6 +18,7 @@ import FraudAlerts from "./pages/FraudAlerts";
 import Challenges from "./pages/Challenges";
 import Analytics from "./pages/Analytics";
 
+// green primary to match the EcoFy brand
 const theme = createTheme({
   palette: {
     primary: {
@@ -29,13 +33,13 @@ const theme = createTheme({
   },
 });
 
-// Protected Route Component
+// redirects to login if no admin token found in localStorage
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("adminToken");
   return token ? children : <Navigate to="/login" />;
 };
 
-// Layout Component
+// sidebar + main content area layout used by all protected pages
 const Layout = ({ children }) => {
   return (
     <Box sx={{ display: "flex" }}>

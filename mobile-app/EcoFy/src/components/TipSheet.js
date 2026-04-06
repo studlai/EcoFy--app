@@ -1,3 +1,8 @@
+// TipSheet.js
+// bottom sheet that slides up after logging a habit
+// shows an eco tip for the activity, tokens earned, carbon saved, and the ml recommendation
+// uses spring animation for a smooth slide up effect
+
 import React, { useRef, useEffect } from "react";
 import {
   View,

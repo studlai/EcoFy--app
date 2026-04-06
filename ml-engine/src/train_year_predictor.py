@@ -1,12 +1,9 @@
-"""
-train_year_predictor.py
-Trains 12 Ridge Regression models (one per future month) using
-the 2-user, 1-year synthetic dataset.
-
-APPROACH: For each user, slide a 30-day window every 7 days.
-For targets, we use the monthly totals from the data and wrap
-around cyclically (seasonal patterns repeat yearly).
-"""
+# train_year_predictor.py
+# trains 12 ridge regression models (one per future month) for the yearly forecast
+# uses a sliding window approach on the 2 user 1 year synthetic dataset
+# each window is 30 days of features, targets are the monthly co2 totals
+# wraps around cyclically since seasonal patterns repeat yearly
+# ridge regression (alpha=10) is used to prevent overfitting on small dataset
 
 import numpy as np
 import pandas as pd
@@ -31,14 +28,15 @@ MONTHS_AHEAD = 12
 
 
 def extract_features(window):
-    """Extract features from a window of daily habit data."""
+    """computes mean, std, trend slope and weekend/weekday ratio from a 30 day window
+    these features capture both the level and direction of carbon emissions"""
     features = {}
 
     for col in ["transport_co2", "food_co2", "energy_co2", "total_co2"]:
         features[f"{col}_mean"] = window[col].mean()
         features[f"{col}_std"] = window[col].std() if len(window) > 1 else 0.0
 
-    # Trend
+    # slope of a linear fit tells us if emissions are trending up or down
     x = np.arange(len(window))
     if len(window) > 1:
         slope = np.polyfit(x, window["total_co2"].values, 1)[0]
@@ -100,7 +98,7 @@ for user_id in df["user_id"].unique():
             continue
         end_month_idx = month_list.index(window_end_period)
 
-        # For each month offset 1-12, get target (wrap around cyclically)
+        # for each month 1 to 12, get the target total (wraps around for seasonality)
         targets = {}
         for m_offset in range(1, MONTHS_AHEAD + 1):
             target_idx = (end_month_idx + m_offset) % num_months

@@ -1,3 +1,9 @@
+// TokensWalletScreen.js
+// shows the users eco token balance with tier progression (bronze/silver/gold/platinum)
+// displays transaction history with earned/spent filter tabs
+// each transaction row has a fade in animation for a nice feel
+// tokens are earned by logging habits and completing challenges
+
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import {
   View,
@@ -14,7 +20,7 @@ import axios from "axios";
 import { scale as rs } from "../utils/responsive";
 import { API_BASE_URL } from "../config/api";
 
-// token tier thresholds for gamification
+// gamification tier system based on total tokens earned
 const TIERS = [
   { name: "Bronze", min: 0, next: 500, color: "#CD7F32", icon: "🥉" },
   { name: "Silver", min: 500, next: 1500, color: "#C0C0C0", icon: "🥈" },

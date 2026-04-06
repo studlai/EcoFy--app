@@ -1,9 +1,16 @@
+// challengeRoutes.js
+// handles all challenge related endpoints for the mobile app
+// challenges are hardcoded uae walking challenges at real locations (beaches, parks, etc)
+// each challenge has gps coordinates, token rewards, and a required walking distance
+// the complete endpoint verifies the user is actually at the location using haversine distance
+// also tracks completions and streaks in the database
+
 const express = require("express");
 const router = express.Router();
 const { verifyToken } = require("../middleware/auth");
 const pool = require("../config/database");
 
-// every challenge is available in all emirates unless specified otherwise
+// all 7 emirates, used as default if a challenge doesnt specify which emirates its for
 const ALL_EMIRATES = [
   "Dubai",
   "AbuDhabi",
@@ -14,8 +21,10 @@ const ALL_EMIRATES = [
   "UAQ",
 ];
 
+// all the walking challenges organized by emirate
+// each one has real gps coordinates, difficulty level, token reward, and carbon savings
 const UAE_CHALLENGES = [
-  // dubai
+  // dubai challenges (kite beach, jbr, marina, la mer)
   {
     id: 1,
     title: "Kite Beach Walk",
@@ -709,7 +718,7 @@ function normaliseEmirate(city = "") {
   return city;
 }
 
-// GET /api/challenges
+// list all challenges with optional filters for difficulty, category, and city
 router.get("/", (req, res) => {
   try {
     let { difficulty, category, city } = req.query;
@@ -733,7 +742,8 @@ router.get("/", (req, res) => {
   }
 });
 
-// GET /api/challenges/nearby
+// find challenges near the users gps location, sorted by distance
+// defaults to dubai coordinates if lat/lng not provided
 router.get("/nearby", (req, res) => {
   try {
     const lat = parseFloat(req.query.lat) || 25.2048;
@@ -768,7 +778,7 @@ router.get("/nearby", (req, res) => {
   }
 });
 
-// GET /api/challenges/stats/summary
+// challenge stats overview: counts by difficulty, category, and city
 router.get("/stats/summary", (req, res) => {
   const summary = {
     total: UAE_CHALLENGES.length,
@@ -801,7 +811,7 @@ router.get("/stats/summary", (req, res) => {
   res.json({ success: true, summary });
 });
 
-// GET /api/challenges/completed
+// returns list of challenge ids the logged in user has completed
 router.get("/completed", verifyToken, async (req, res) => {
   try {
     const result = await pool.query(
@@ -815,7 +825,7 @@ router.get("/completed", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/challenges/streak
+// how many challenges completed this week, used for the streak feature
 router.get("/streak", verifyToken, async (req, res) => {
   try {
     const result = await pool.query(
@@ -844,7 +854,7 @@ router.get("/:id", (req, res) => {
   res.json({ success: true, challenge });
 });
 
-// POST /api/challenges/:id/join
+// user joins a challenge, just confirms it exists and returns the token reward
 router.post("/:id/join", verifyToken, async (req, res) => {
   try {
     const challenge = UAE_CHALLENGES.find(
@@ -866,7 +876,9 @@ router.post("/:id/join", verifyToken, async (req, res) => {
   }
 });
 
-// POST /api/challenges/:id/complete
+// complete a challenge: verifies gps location, requires a photo, awards tokens
+// this is the most important endpoint, it checks the user is actually at the right place
+// calculates co2 saved from the walked distance and updates the users token balance
 router.post("/:id/complete", verifyToken, async (req, res) => {
   try {
     const challengeId = parseInt(req.params.id);
@@ -894,7 +906,8 @@ router.post("/:id/complete", verifyToken, async (req, res) => {
       });
     }
 
-    // home challenges skip distance check
+    // home based challenges (like energy saving) dont need gps proximity check
+    // but outdoor walking challenges verify the user is within 1.5x the radius
     if (!challenge.home_challenge) {
       const dist = haversine(lat, lng, challenge.lat, challenge.lng);
       if (dist > challenge.distance_radius * 1.5) {
@@ -906,7 +919,8 @@ router.post("/:id/complete", verifyToken, async (req, res) => {
       }
     }
 
-    // co2 saved = distance walked * 0.21 kg/km (vs driving)
+    // calculate co2 saved based on actual distance walked vs driving
+    // 0.21 kg co2 per km is the standard petrol car emission factor for uae
     const CO2_PER_KM_WALKED = 0.21;
     let calculatedCO2 = challenge.carbon_saved;
     let walkedDistKm = 0;

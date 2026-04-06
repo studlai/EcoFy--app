@@ -1,3 +1,9 @@
+// LocationPermissionScreen.js
+// last onboarding step, asks for location permission
+// location is used for gps tracking on the map, challenge verification, and fraud detection
+// if the user denies permission they can still continue but some features wont work
+// marks onboarding as complete so next app launch goes straight to main tabs
+
 import React, { useState } from "react";
 import {
   View,
@@ -13,7 +19,7 @@ import * as Location from "expo-location";
 import storage from "../utils/storage";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
-// reasons shown in the benefits card to convince user to allow location
+// benefits shown to convince user to allow location access
 const BENEFITS = [
   "Verify your sustainable activities",
   "Unlock location-based challenges",

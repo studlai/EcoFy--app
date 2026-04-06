@@ -1,3 +1,9 @@
+// activityTips.js
+// eco tips shown in the tip sheet after logging a habit
+// each activity has a tip that suggests a greener alternative
+// for example logging "car" suggests switching to bus or metro
+// tips include real co2 savings numbers to motivate the user
+
 export const ACTIVITY_TIPS = {
   bus: {
     icon: "🚌",
@@ -216,6 +222,8 @@ export const GREEN_ACTIVITIES = new Set([
   "compost",
 ]);
 
+// picks the next tip to show, rotates through activity specific + category tips
+// so the user doesnt see the same tip every time they log the same activity
 export const getTipForActivity = (activity, category, lastShownIndex) => {
   const pool = [];
   if (ACTIVITY_TIPS[activity]) pool.push(ACTIVITY_TIPS[activity]);

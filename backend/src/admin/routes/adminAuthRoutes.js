@@ -1,3 +1,8 @@
+// adminAuthRoutes.js
+// admin authentication and account management routes
+// login is public, everything else requires admin or super admin access
+// super admins can create new admin accounts and deactivate existing ones
+
 const express = require("express");
 const router = express.Router();
 const AdminAuthController = require("../controllers/adminAuthController");

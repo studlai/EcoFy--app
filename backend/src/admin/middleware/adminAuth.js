@@ -1,12 +1,15 @@
+// adminAuth.js
+// middleware for the admin panel authentication system
+// verifyAdmin checks the JWT and confirms the user is in the admin_users table
+// requirePermission checks granular permissions (manage_users, review_fraud, etc.)
+// every admin action gets logged to admin_activity_logs for audit trail
+
 const { verifyAccessToken } = require("../../utils/jwt");
 const pool = require("../../config/database");
 
-/**
- * Middleware to verify admin authentication
- */
+// verify the request comes from an active admin account
 const verifyAdmin = async (req, res, next) => {
   try {
-    // Get token from header
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -62,10 +65,8 @@ const verifyAdmin = async (req, res, next) => {
   }
 };
 
-/**
- * Middleware to check specific admin permissions
- * @param {string} permission - Permission to check
- */
+// check if the admin has a specific permission before allowing access
+// permissions are stored as boolean columns in admin_users (can_manage_users, etc.)
 const requirePermission = (permission) => {
   return (req, res, next) => {
     if (!req.admin) {
@@ -86,9 +87,7 @@ const requirePermission = (permission) => {
   };
 };
 
-/**
- * Middleware to check if user is super admin
- */
+// only super admins can create/deactivate other admins
 const requireSuperAdmin = (req, res, next) => {
   if (!req.admin || req.admin.role !== "super_admin") {
     return res.status(403).json({
@@ -99,9 +98,7 @@ const requireSuperAdmin = (req, res, next) => {
   next();
 };
 
-/**
- * Log admin activity
- */
+// logs every admin action (login, ban, resolve fraud, etc.) with IP and user agent
 const logAdminActivity = async (
   adminId,
   actionType,

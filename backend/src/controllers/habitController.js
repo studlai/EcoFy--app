@@ -1,14 +1,25 @@
-// handles logging habits, streaks, carbon milestones, leaderboard sync
+// habitController.js
+// the core of the app, this is where users log their daily eco habits
+// when a habit is logged it goes through several steps:
+//   1. check category limit (max 3 per category per day to prevent abuse)
+//   2. calculate carbon footprint using CarbonCalculator
+//   3. determine verification score based on GPS/motion data
+//   4. run fraud detection in the background
+//   5. update streak, check carbon milestones, sync leaderboard
+//   6. return everything to the app including any bonus events
+
 const pool = require("../config/database");
 const CarbonCalculator = require("../utils/carbonCalculator");
 const FraudDetector = require("../utils/fraudDetection");
 
+// streak milestones: bonus tokens awarded when users hit 7, 14, or 30 day streaks
 const STREAK_MILESTONES = [
   { days: 7, tokens: 20, key: "streak_7" },
   { days: 14, tokens: 40, key: "streak_14" },
   { days: 30, tokens: 100, key: "streak_30" },
 ];
 
+// carbon milestones: big achievements when cumulative savings reach 100/500/1000 kg
 const CARBON_MILESTONES = [
   { kg: 100, tokens: 50, key: "carbon_100", label: "100 kg Saved! 🌿" },
   { kg: 500, tokens: 150, key: "carbon_500", label: "500 kg Saved! 🌍" },
@@ -176,7 +187,7 @@ class HabitController {
         });
       }
 
-      // max 3 logs per category (transport, food, energy, waste) per day
+      // limit logging to 3 per category per day so users cant spam the same type
       const MAX_LOGS_PER_CATEGORY = 3;
 
       const catCheck = await pool.query(
@@ -216,7 +227,8 @@ class HabitController {
         });
       }
 
-      // verification scoring
+      // higher verification score if the user provided GPS or motion sensor data
+      // this affects token rewards (verified habits get a 1.2x bonus)
       let verificationMethod = "manual";
       let verificationScore = 0.5;
       if (gps_data && motion_data) {
@@ -259,7 +271,7 @@ class HabitController {
       );
       const habit = result.rows[0];
 
-      // fraud detection (non-blocking)
+      // run fraud check after saving the habit (doesnt block the response)
       try {
         const fraudCheck = await FraudDetector.checkUserActivity(userId, {
           check_type: "habit_log",

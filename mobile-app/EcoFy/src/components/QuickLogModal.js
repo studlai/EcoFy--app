@@ -1,3 +1,8 @@
+// QuickLogModal.js
+// popup modal for quick habit logging from the dashboard
+// shows the activity name and lets user adjust the value (distance, quantity, or duration)
+// pre fills with the default value from the quick action config
+
 import React, { useState, useEffect } from "react";
 import {
   View,

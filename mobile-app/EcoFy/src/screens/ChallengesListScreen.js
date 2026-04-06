@@ -1,3 +1,9 @@
+// ChallengesListScreen.js
+// shows eco challenges organized by uae emirate quests (dubai, abu dhabi, sharjah, etc)
+// each emirate has a themed quest with progress tracking
+// users can join challenges, complete them with gps verification, and earn tokens
+// uses a detail modal for challenge interaction (join, track, submit proof)
+
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   View,
@@ -18,7 +24,7 @@ import storage from "../utils/storage";
 import { scale as rs } from "../utils/responsive";
 import ChallengeDetailModal from "../components/ChallengeDetailModal";
 
-// emirate quest config
+// each emirate has a themed quest with unique color scheme and tagline
 const QUESTS = [
   {
     theme: "The Grid Breaker",

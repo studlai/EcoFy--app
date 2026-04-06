@@ -1,7 +1,11 @@
+// responsive.js
+// central scaling utility so the app looks consistent across different screen sizes
+// all style values in the app go through these functions instead of using raw numbers
+// base design is 390x844 which is a standard mid range android phone
+//
 // AI-assisted (Claude): helped with PixelRatio rounding approach for pixel-perfect scaling
 // Prompt: "I'm building a scaling utility for my React Native app targeting 390x844 base.
 //          How can I use PixelRatio to avoid sub-pixel rendering issues in the scale functions?"
-// responsive scaling utils, base design: 390x844
 import { Dimensions, PixelRatio } from "react-native";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");

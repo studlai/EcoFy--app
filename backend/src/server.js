@@ -1,3 +1,8 @@
+// server.js
+// main entry point for the EcoFy backend
+// sets up Express, registers all route modules, and starts listening
+// the backend talks to PostgreSQL for data and Flask (port 5000) for ML predictions
+
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -21,6 +26,7 @@ const adminFraudRoutes = require("./admin/routes/adminFraudRoutes");
 const adminUserRoutes = require("./admin/routes/adminUserRoutes");
 const adminChallengeRoutes = require("./admin/routes/adminChallengeRoutes");
 
+// security headers, CORS, request logging, and body parsing
 app.use(helmet());
 app.use(cors());
 app.use(morgan("dev"));
@@ -28,19 +34,23 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static("uploads"));
 
+// mobile app routes
 app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitRoutes);
 app.use("/api/challenges", require("./routes/challengeRoutes"));
 app.use("/api/ai", aiRoutes);
+app.use("/api/wallet", require("./routes/walletRoutes"));
+app.use("/api/community", communityRoutes);
+
+// admin panel routes (separate auth system with role based permissions)
 app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/admin/analytics", adminAnalyticsRoutes);
 app.use("/api/admin/fraud", adminFraudRoutes);
 app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/challenges", adminChallengeRoutes);
 app.use("/api/admin", adminRoutes);
-app.use("/api/wallet", require("./routes/walletRoutes"));
-app.use("/api/community", communityRoutes);
 
+// root endpoint shows available API routes for quick reference
 app.get("/", (req, res) => {
   res.json({
     message: "EcoFy Backend API",
@@ -84,6 +94,7 @@ app.get("/api/ml/health", async (req, res) => {
   res.json(health);
 });
 
+// 404 handler for undefined routes
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -91,6 +102,7 @@ app.use((req, res) => {
   });
 });
 
+// global error handler
 app.use((err, req, res, next) => {
   console.error("Server error:", err);
   res.status(500).json({
@@ -101,6 +113,7 @@ app.use((err, req, res, next) => {
 
 app.set("pool", pool);
 
+// quick migration to add suspension columns if they dont exist yet
 pool
   .query(
     `

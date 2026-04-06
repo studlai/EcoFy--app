@@ -1,3 +1,7 @@
+// adminChallengeRoutes.js
+// crud routes for managing challenges from the admin panel
+// admins can create, update, and delete challenges that show up in the mobile app
+
 const express = require("express");
 const router = express.Router();
 const AdminChallengeController = require("../controllers/adminChallengeController");

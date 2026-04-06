@@ -1,3 +1,8 @@
+# recommendation_engine.py
+# standalone recommendation engine that uses the trained classifier + trend predictor
+# analyzes 14 days of user habits then generates personalized carbon reduction tips
+# for transport, food and energy categories with real impact numbers
+#
 # AI-assisted (Claude): helped with the impact calculation formulas (kg CO2/year conversions)
 # Prompt: "I'm generating personalised recommendations based on user habit analysis. How do I calculate
 #          annual CO2 impact for switching transport modes or reducing meat meals, using standard emission factors?"
@@ -9,10 +14,11 @@ import os
 from datetime import datetime, timedelta
 
 class RecommendationEngine:
-    """generates personalized carbon reduction recommendations"""
-    
+    """generates personalized carbon reduction recommendations
+    loads the trained classifier and trend predictor on init"""
+
     def __init__(self):
-        """load models and encoders"""
+        """load all the pkl models and the emission factor lookup tables"""
         print("Initializing Recommendation Engine...")
         
         # Load models
@@ -27,7 +33,8 @@ class RecommendationEngine:
         
         print(" Models loaded successfully")
         
-        # Carbon emission factors (kg CO2)
+        # carbon emission factors in kg CO2
+        # these are standard values used to calculate annual impact of switching habits
         self.emission_factors = {
             'transport': {
                 'car': 2.5,      # per 10km
@@ -48,7 +55,8 @@ class RecommendationEngine:
         }
     
     def analyze_user_habits(self, user_habits_df):
-        """analyze user habit patterns from last 14 days"""
+        """breaks down 14 days of habits into transport/food/energy stats
+        this analysis is what drives which recommendations get generated"""
         analysis = {}
         
         # Transport analysis
@@ -80,11 +88,11 @@ class RecommendationEngine:
         return analysis
     
     def predict_top_carbon_source(self, user_habits_df):
-        """predict top carbon source using the classifier"""
-        # Extract features (use most recent day)
+        """runs the random forest classifier on the most recent day of data
+        to predict which category contributes the most to emissions"""
         latest_habits = user_habits_df.iloc[-1]
-        
-        # Prepare features in same order as training
+
+        # features need to be in the exact same order as during training
         feature_dict = {}
         
         # Encode categorical features
@@ -115,7 +123,8 @@ class RecommendationEngine:
         return top_source
     
     def generate_transport_recommendations(self, analysis):
-        """transport recommendations"""
+        """transport tips based on how often they drive and avg distance
+        suggests public transport, carpooling or biking depending on the situation"""
         recommendations = []
         
         car_days = analysis['car_days']
@@ -175,7 +184,8 @@ class RecommendationEngine:
         return recommendations
     
     def generate_food_recommendations(self, analysis):
-        """food recommendations"""
+        """food tips, mainly about reducing meat consumption
+        thresholds are based on 14 day counts (20+ meals = frequent meat eater)"""
         recommendations = []
         
         meat_meals = analysis['meat_meals']
@@ -234,7 +244,8 @@ class RecommendationEngine:
         return recommendations
     
     def generate_energy_recommendations(self, analysis):
-        """energy recommendations"""
+        """energy tips focused on AC usage and LED bulbs
+        UAE average household uses 30 to 50 kWh per day"""
         recommendations = []
         
         avg_energy = analysis['avg_energy_kwh']
@@ -296,20 +307,22 @@ class RecommendationEngine:
         return recommendations
     
     def generate_recommendations(self, user_id, user_habits_df):
-        
+        """main method that ties everything together
+        analyzes habits, predicts top source, generates recs, returns top 3"""
+
         print(f"\nGenerating recommendations for User {user_id}...")
-        
-        # analyze habits
+
+        # step 1: analyze the habit patterns
         analysis = self.analyze_user_habits(user_habits_df)
         print(f" Analyzed {len(user_habits_df)} days of habits")
 
-        # predict top carbon source
+        # step 2: use the classifier to find their biggest emission category
         top_source = self.predict_top_carbon_source(user_habits_df)
         print(f" Top carbon source: {top_source}")
 
-        # generate recs per category
+        # step 3: generate recs for the top source + any category over 100kg
         all_recommendations = []
-        
+
         if top_source == 'transport' or analysis['total_carbon']['transport'] > 100:
             all_recommendations.extend(self.generate_transport_recommendations(analysis))
         
@@ -319,7 +332,7 @@ class RecommendationEngine:
         if top_source == 'energy' or analysis['total_carbon']['energy'] > 100:
             all_recommendations.extend(self.generate_energy_recommendations(analysis))
         
-        # sort by impact and return top 3
+        # sort by biggest impact first and only return the top 3
         all_recommendations.sort(key=lambda x: x['impact_kg_per_year'], reverse=True)
 
         top_3 = all_recommendations[:3]

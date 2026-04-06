@@ -1,9 +1,13 @@
+// auth.js
+// JWT authentication middleware for regular (non-admin) users
+// verifies the token, checks if the user is banned or suspended,
+// and auto lifts expired suspensions before letting the request through
+
 const { verifyAccessToken } = require("../utils/jwt");
 const pool = require("../config/database");
 
 const authMiddleware = async (req, res, next) => {
   try {
-    // Get token from Authorization header
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -13,13 +17,10 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
-    // Extract token
     const token = authHeader.split(" ")[1];
-
-    // Verify token
     const decoded = verifyAccessToken(token);
 
-    // Check account status in database
+    // check if the user has been banned or suspended since they last logged in
     const userResult = await pool.query(
       "SELECT account_status, suspended_until, suspension_reason FROM users WHERE user_id = $1",
       [decoded.userId],
@@ -55,7 +56,7 @@ const authMiddleware = async (req, res, next) => {
       }
     }
 
-    // Add user info to request
+    // attach decoded token payload so controllers can access req.user.userId
     req.user = decoded;
 
     next();

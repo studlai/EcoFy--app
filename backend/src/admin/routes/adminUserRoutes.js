@@ -1,3 +1,8 @@
+// adminUserRoutes.js
+// user management routes for the admin panel
+// admins can list users, search, view details, and moderate accounts (ban/suspend/unban)
+// banning a user blocks them from logging in, suspending is temporary with an end date
+
 const express = require("express");
 const router = express.Router();
 const AdminUserController = require("../controllers/adminUserController");

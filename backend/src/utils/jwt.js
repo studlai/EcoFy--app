@@ -1,11 +1,10 @@
+// jwt.js
+// handles generating and verifying JWT tokens for both regular users and admins
+// access tokens are short lived (15 min), refresh tokens last 7 days
+// the isAdmin flag changes the payload structure (adminId vs userId)
+
 const jwt = require("jsonwebtoken");
 
-/**
- * Generate access token (15 minutes)
- * @param {number} id - User ID or Admin ID
- * @param {string} email - User/Admin email
- * @param {boolean} isAdmin - Whether this is an admin token
- */
 const generateAccessToken = (id, email, isAdmin = false) => {
   const payload = isAdmin ? { adminId: id, email } : { userId: id, email };
 

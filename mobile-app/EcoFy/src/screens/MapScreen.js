@@ -1,3 +1,9 @@
+// MapScreen.js
+// full screen map with gps commute tracking and nearby challenge pins
+// user picks a transport mode (walk/car/bus/metro) then starts tracking
+// tracks distance in real time using location subscription and haversine formula
+// after stopping it shows a trip summary with co2 saved and option to log the habit
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -15,7 +21,7 @@ import api, { habitsAPI } from "../services/api";
 import ChallengeDetailModal from "../components/ChallengeDetailModal";
 import { scale as rs, SCREEN_WIDTH as width } from "../utils/responsive";
 
-// transport modes
+// transport modes with their co2 per km (car is 0 because it emits, doesnt save)
 const MODES = {
   walk: { label: "Walk", color: "#4CAF50", co2PerKm: 0.21, habit: "walk" },
   car: { label: "Car", color: "#F44336", co2PerKm: 0, habit: "car" },

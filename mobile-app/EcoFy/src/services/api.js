@@ -1,7 +1,13 @@
+// api.js
+// centralized api client for all backend requests
+// handles auth token injection, 401 auto logout, and banned account redirects
+// all screen components import from here instead of calling axios directly
+
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { API_BASE_URL } from "../config/api";
 
+// base axios instance with 10s timeout, all requests go through this
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
@@ -10,6 +16,7 @@ const api = axios.create({
   },
 });
 
+// request interceptor: attaches the jwt token to every outgoing request
 api.interceptors.request.use(
   async (config) => {
     const token = await AsyncStorage.getItem("authToken");
@@ -21,15 +28,19 @@ api.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
-// Navigation ref for redirecting from interceptors
+// we need access to navigation from outside react components
+// so the response interceptor can redirect banned users to the blocked screen
 let navigationRef = null;
 export const setNavigationRef = (ref) => {
   navigationRef = ref;
 };
 
+// response interceptor: handles expired tokens and banned accounts globally
+// so individual screens dont have to check for these every time
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
+    // 401 means token expired or invalid, clear it so user gets sent to login
     if (error.response?.status === 401) {
       await AsyncStorage.removeItem("authToken");
     }
@@ -58,6 +69,7 @@ api.interceptors.response.use(
   },
 );
 
+// backend wraps responses in { data: { ... } } sometimes, this normalizes it
 const unwrap = (responseData) => {
   const inner = responseData?.data ?? responseData;
   return {
@@ -66,6 +78,7 @@ const unwrap = (responseData) => {
   };
 };
 
+// auth endpoints: register, login, get/update profile
 export const authAPI = {
   register: async (userData) => {
     const response = await api.post("/auth/register", userData);
@@ -88,6 +101,7 @@ export const authAPI = {
   },
 };
 
+// habit endpoints: log a habit, get history, daily and weekly summaries
 export const habitsAPI = {
   logHabit: async (habitData) => {
     const response = await api.post("/habits/log", habitData);

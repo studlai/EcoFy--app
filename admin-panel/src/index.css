@@ -1,3 +1,8 @@
+/* index.css */
+/* global styles for the admin panel */
+/* sets the base font family and smoothing for the whole page */
+/* code blocks use a monospace font for readability */
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',

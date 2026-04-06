@@ -1,3 +1,6 @@
+// Login.js: admin authentication page
+// on successful login, stores JWT token and redirects to dashboard
+
 import React, { useState } from "react";
 import {
   Container,

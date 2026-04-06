@@ -1,3 +1,9 @@
+// WelcomeScreen.js
+// onboarding carousel that shows 4 slides explaining what the app does
+// each slide has a gradient background, emoji icon, and description
+// horizontal scrollview with pagination dots at the bottom
+// first screen new users see before login/signup
+
 import React, { useRef, useState } from "react";
 import {
   View,
@@ -14,6 +20,7 @@ import {
   SCREEN_HEIGHT as height,
 } from "../utils/responsive";
 
+// the 4 onboarding slides
 const slides = [
   {
     id: 1,

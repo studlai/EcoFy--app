@@ -1,3 +1,7 @@
+// habitRoutes.js
+// routes for logging habits, viewing history, and daily/weekly summaries
+// the /user/:userId endpoint is unauthenticated because the ML service calls it directly
+
 const express = require("express");
 const router = express.Router();
 const HabitController = require("../controllers/habitController");
@@ -8,7 +12,8 @@ router.get("/history", protect, HabitController.getHistory);
 router.get("/daily-summary", protect, HabitController.getDailySummary);
 router.get("/activities/:type", protect, HabitController.getActivities);
 
-// aggregated daily habits for ML year predictor (called by Flask, no auth needed)
+// aggregated daily habits broken down by category, used by the ML trend predictor
+// called by Flask directly so no auth needed here
 router.get("/user/:userId", async (req, res) => {
   try {
     const pool = req.app.get("pool");

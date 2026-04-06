@@ -1,3 +1,9 @@
+// ChallengeModal.js
+// alternate challenge interaction modal used from the map screen
+// goes through phases: detail > tracking > arrived > photo > submitting > success
+// uses gps to verify the user traveled to the challenge location
+// calculates co2 saved based on distance walked vs driving
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -22,6 +28,7 @@ import {
 } from "../utils/responsive";
 import { API_BASE_URL } from "../config/api";
 
+// the modal goes through these phases in order
 const PHASE = {
   DETAIL: "detail",
   TRACKING: "tracking",

@@ -1,3 +1,8 @@
+// ProfileScreen.js
+// user profile tab with collapsible edit sections for name/email and password change
+// loads profile from backend with offline fallback to cached data
+// also has logout button and links to wallet/marketplace
+
 import React, { useState, useEffect } from "react";
 import {
   View,

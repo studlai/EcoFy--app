@@ -33,10 +33,9 @@ This folder contains all datasets used for the EcoFy sustainability app.
 
 ### In Backend API
 
-```javascript
+javascript
 const carbonData = require("./datasets/carbon_scores.json");
 const busEmission = carbonData.transportation.bus.carbon_per_km;
-```
 
 ### In Mobile App
 

@@ -29,10 +29,7 @@ import CarbonArc, { ARC_SIZE } from "../components/CarbonArc";
 import TipSheet from "../components/TipSheet";
 import AlreadyLoggedToast from "../components/AlreadyLoggedToast";
 import QuickLogModal from "../components/QuickLogModal";
-import {
-  ACTIVITY_TIPS,
-  getTipForActivity,
-} from "../data/activityTips";
+import { ACTIVITY_TIPS, getTipForActivity } from "../data/activityTips";
 import { ALL_CATEGORIES, ALL_QUICK_ACTIONS } from "../data/quickActions";
 
 // carbon zone thresholds based on UAE avg daily carbon per person (~25kg max)

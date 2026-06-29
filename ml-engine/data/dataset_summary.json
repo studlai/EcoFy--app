@@ -2,27 +2,27 @@
   "total_records": 15000,
   "unique_users": 500,
   "date_range": {
-    "start": "2025-12-29",
-    "end": "2026-01-27"
+    "start": "2026-03-09",
+    "end": "2026-04-07"
   },
-  "avg_daily_carbon": 38.977736,
+  "avg_daily_carbon": 39.309627333333324,
   "top_carbon_sources": {
-    "energy": 11035,
-    "food": 3677,
-    "transport": 288
+    "energy": 10265,
+    "food": 3849,
+    "transport": 886
   },
   "transport_modes": {
-    "car": 4827,
-    "bus": 3335,
-    "metro": 3295,
-    "taxi": 1386,
-    "walk": 1099,
-    "bike": 1058
+    "car": 5100,
+    "metro": 3292,
+    "bus": 2907,
+    "taxi": 1453,
+    "bike": 1173,
+    "walk": 1075
   },
   "cities": {
-    "Sharjah": 4200,
-    "Dubai": 3870,
-    "Abu Dhabi": 3570,
-    "Ajman": 3360
+    "Abu Dhabi": 4080,
+    "Ajman": 3750,
+    "Dubai": 3600,
+    "Sharjah": 3570
   }
 }

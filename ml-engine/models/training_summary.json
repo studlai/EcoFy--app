@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-01-28 18:12:42",
+  "timestamp": "2026-05-01 00:29:39",
   "models_trained": 3,
   "models": {
     "carbon_source_classifier": {
       "type": "RandomForestClassifier",
-      "train_accuracy": 1.0,
-      "test_accuracy": 0.998,
+      "train_accuracy": 0.9563333333333334,
+      "test_accuracy": 0.9363333333333334,
       "target_achieved": true,
       "target_classes": [
         "energy",
@@ -17,7 +17,7 @@
     },
     "gradient_boosting_classifier": {
       "type": "GradientBoostingClassifier",
-      "test_accuracy": 0.9973333333333333,
+      "test_accuracy": 0.937,
       "file": "gradient_boosting_classifier.pkl"
     },
     "trend_predictor": {

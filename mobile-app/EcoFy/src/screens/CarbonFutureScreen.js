@@ -89,7 +89,7 @@ const CarbonFutureScreen = ({ navigation }) => {
       if (data.success) {
         setForecast(data);
         animateBars();
-      } else if (data.error && data.error.includes("at least 7 days")) {
+      } else if (data.error && data.error.includes("at least 5 days")) {
         setInsufficientData(true);
         setDaysLogged(data.days_logged || 0);
       } else {
@@ -144,7 +144,7 @@ const CarbonFutureScreen = ({ navigation }) => {
             <View
               style={[
                 styles.progressFill,
-                { width: `${Math.min((daysLogged / 7) * 100, 100)}%` },
+                { width: `${Math.min((daysLogged / 5) * 100, 100)}%` },
               ]}
             />
           </View>

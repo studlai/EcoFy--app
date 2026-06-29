@@ -924,7 +924,7 @@ def predict_year():
             print(f"  No DB data for user {user_id}")
             return jsonify({
                 'success': False,
-                'error': 'Need at least 7 days of habit data. You have 0 days.',
+                'error': 'Need at least 5 days of habit data. You have 0 days.',
                 'days_logged': 0
             }), 400
         
@@ -947,10 +947,10 @@ def predict_year():
             habits_df["is_weekend"] = habits_df["date"].dt.weekday.isin([4, 5]).astype(int)
         
         # Check minimum data
-        if len(habits_df) < 7:
+        if len(habits_df) < 5:
             return jsonify({
                 'success': False,
-                'error': f'Need at least 7 days of habit data. You have {len(habits_df)} days.',
+                'error': f'Need at least 5 days of habit data. You have {len(habits_df)} days.',
                 'days_logged': len(habits_df)
             }), 400
         

@@ -71,11 +71,12 @@ class AdminChallengeController {
 
       const result = await pool.query(
         `INSERT INTO challenges (
-            title, description, challenge_type, difficulty,
-            tokens_reward, points_reward, location_name,
-            latitude, longitude, city, start_date, end_date, created_by
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-        RETURNING challenge_id, title, created_at`,
+    title, description, challenge_type, difficulty,
+    tokens_reward, points_reward, location_name,
+    latitude, longitude, city, start_date, end_date
+) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+RETURNING challenge_id, title, created_at`,
+
         [
           title,
           description,
@@ -89,7 +90,6 @@ class AdminChallengeController {
           city || null,
           start_date || null,
           end_date || null,
-          adminId,
         ],
       );
 
